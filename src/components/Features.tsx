@@ -202,7 +202,7 @@ function Breathing({ forSelf }: StoryProps) {
           <h2 data-reveal="title" className="display mt-4 text-white lg:mt-[1.5625rem]">
             Дыхание
             <br />
-            <em>во сне</em>
+            во сне
           </h2>
           <p data-reveal="copy" className="copy mt-5.5 text-inherit">
             {forSelf
@@ -277,11 +277,7 @@ export function Features({ forSelf }: StoryProps) {
         <div className="wrap block-pad">
           <Heading
             label="Устройства"
-            title={
-              <>
-                Для общения <em>и помощи</em>
-              </>
-            }
+            title="Для общения и помощи"
             intro="Колонка для разговора, часы и камера для связи с близкими."
           />
           <div className="triptych mt-6 lg:mt-7.5">

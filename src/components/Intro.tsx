@@ -1,6 +1,5 @@
-import { PhotoPlaceholder } from "./Illustration";
-import home from "../assets/home.webp";
-import { ApplyLink, Logo, type StoryProps } from "./Common";
+import devices from "../assets/upscaled/devices.webp";
+import { ApplyLink, Logo, PhotoPlaceholder, type StoryProps } from "./Common";
 
 const links = [
   ["features", "Возможности"],
@@ -78,20 +77,18 @@ function AudienceSwitch({ forSelf, onChoose }: IntroProps) {
   );
 }
 
-function Navigation({ compact = false }: { compact?: boolean }) {
+function Navigation({ mobile = false }: { mobile?: boolean }) {
   return (
-    <nav aria-label="Разделы сайта" className={compact ? "grid" : "hidden xl:flex gap-1"}>
+    <nav
+      aria-label="Разделы сайта"
+      className={
+        mobile
+          ? "wrap grid grid-cols-2 justify-items-center gap-y-0.5 border-t border-(--line) py-1.5 sm:grid-cols-4 lg:hidden"
+          : "hidden gap-[0.1875rem] lg:flex"
+      }
+    >
       {links.map(([id, text]) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          className="nav-link"
-          onClick={
-            compact
-              ? (event) => event.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()
-              : undefined
-          }
-        >
+        <a key={id} href={`#${id}`} className="nav-link w-30 lg:max-xl:w-28">
           {text}
         </a>
       ))}
@@ -101,134 +98,60 @@ function Navigation({ compact = false }: { compact?: boolean }) {
 
 export function Header() {
   return (
-    <header className="masthead">
-      <div className="wrap flex h-full items-center justify-between">
-        <Logo />
+    <header id="top" className="border-b border-(--line)">
+      <div className="wrap flex min-h-[4.6875rem] items-center justify-between lg:min-h-20">
+        <div className="flex">
+          <Logo />
+        </div>
         <Navigation />
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-3">
           <IdeaButton className="hidden xl:flex" />
-          <a href="#apply" className="cta">
-            <span className="sm:hidden">Попробовать</span>
-            <span className="hidden sm:inline">Хочу протестировать</span>
-          </a>
-          <button
-            type="button"
-            className="menu-toggle xl:hidden"
-            popoverTarget="site-menu"
-            aria-label="Меню"
-          >
-            <svg
-              aria-hidden="true"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            >
-              <path d="M3 9h18" />
-              <path d="M3 15h18" />
-            </svg>
-          </button>
-          <div id="site-menu" popover="auto">
-            <Navigation compact />
-            <IdeaButton className="flex mt-4 w-full" />
-          </div>
+          <ApplyLink className="min-h-11 w-49.5 max-md:text-[0.9375rem] justify-self-end bg-(--tint) px-2 text-(--brand) hover:text-white max-[370px]:w-auto max-[370px]:text-sm max-[370px]:shrink-0 lg:min-h-12 lg:w-auto lg:px-4 xl:px-6 lg:bg-(--brand) lg:text-white lg:hover:bg-(--navy)" />
         </div>
       </div>
     </header>
   );
 }
 
-const devices = [
-  ["features", "Колонка", 75, 39],
-  ["sounds", "Камера", 49, 65],
-  ["location", "Часы", 91, 65],
-] as const;
-
 export function Intro({ forSelf, onChoose }: IntroProps) {
   return (
-    <section id="hero" className="hero">
-      <div className="wrap hero-content">
-        <AudienceSwitch forSelf={forSelf} onChoose={onChoose} />
-        <div aria-live="polite" aria-atomic="true">
-          <h1 key={String(forSelf)}>
-            <span>
-              <span>
-                {forSelf ? (
-                  <em>Разговор</em>
-                ) : (
-                  <>
-                    Быть <em>рядом,</em>
-                  </>
-                )}{" "}
-              </span>
-            </span>
-            <span>
-              <span>{forSelf ? "начинается" : "даже если вы"} </span>
-            </span>
-            <span>
-              <span>{forSelf ? "с «Привет»." : "далеко."}</span>
-            </span>
-          </h1>
-          <p className="hero-intro">
-            {forSelf
-              ? "С Silver AI можно поболтать, вспомнить любимую песню или позвать родных на помощь."
-              : "Silver AI — голосовой помощник для старших. Чтобы позвать вас, близкому достаточно сказать «Помоги мне»."}
-          </p>
-        </div>
-        <div className="hero-actions">
+    <>
+      <section id="hero" className="hero">
+        <div className="wrap hero-content">
+          <AudienceSwitch forSelf={forSelf} onChoose={onChoose} />
+          <div aria-live="polite" aria-atomic="true">
+            <h1>
+              {(forSelf
+                ? ["Разговор", "начинается", "с «Привет»."]
+                : ["Быть рядом,", "даже если вы", "далеко."]
+              ).map((line) => (
+                <span key={line}>
+                  <span>{line} </span>
+                </span>
+              ))}
+            </h1>
+            <p className="hero-intro">
+              {forSelf
+                ? "С Silver AI можно поболтать, вспомнить любимую песню или позвать родных на помощь."
+                : "Silver AI — голосовой помощник для старших. Чтобы позвать вас, близкому достаточно сказать «Помоги мне»."}
+            </p>
+          </div>
           <ApplyLink />
-          <a className="explore" href="#devices">
-            Об устройствах
-            <svg
-              width="20"
-              height="20"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-            >
-              <path d="M12 3v17m-7-7 7 7 7-7" />
-            </svg>
-          </a>
         </div>
-      </div>
-      <figure className="hero-visual">
-        <img
-          src={home}
-          width="1672"
-          height="941"
-          fetchPriority="high"
-          alt="Камера, голосовая колонка и часы Silver AI"
-        />
-        {devices.map(([id, label, x, y]) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            className="device-link"
-            style={{ left: `${x}%`, top: `${y}%` }}
-            aria-label={label}
-          >
-            <span className="device-name">{label}</span>
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            >
-              <path d="M2 10h16M10 2v16" />
-            </svg>
-          </a>
-        ))}
-        <figcaption className="sr-only">Колонка, камера и часы · условное изображение</figcaption>
-      </figure>
-    </section>
+        <figure className="hero-visual">
+          <img
+            src={devices}
+            width="1857"
+            height="847"
+            fetchPriority="high"
+            alt="Камера, голосовая колонка и часы Silver AI"
+          />
+          <figcaption className="caption">Колонка, камера и часы · условное изображение</figcaption>
+        </figure>
+      </section>
+      <Navigation mobile />
+      <IdeaButton className="mx-auto my-4 flex xl:hidden" />
+    </>
   );
 }
 
@@ -245,7 +168,7 @@ export function Conversation({ forSelf }: StoryProps) {
           <h2 data-reveal="title" className="mt-3.5 headline md:mt-6 md:text-[10cqw]">
             Иногда хочется
             <br />
-            просто <em>поговорить.</em>
+            просто поговорить.
           </h2>
           <p data-reveal="copy" className="mt-[1.0625rem] copy lg:mt-7">
             {forSelf

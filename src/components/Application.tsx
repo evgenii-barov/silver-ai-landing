@@ -1,6 +1,5 @@
-import { PhotoPlaceholder } from "./Illustration";
 import { type SubmitEvent, useState } from "react";
-import { Logo, type StoryProps } from "./Common";
+import { Logo, PhotoPlaceholder, type StoryProps } from "./Common";
 
 const endpoint = import.meta.env.VITE_FORM_ENDPOINT?.trim();
 const messages = {
@@ -121,7 +120,7 @@ export function Application({ forSelf }: StoryProps) {
             Заявка на тестирование
           </p>
           <h2 data-reveal="title" className="headline mt-[0.6875rem] lg:mt-5">
-            Попробуйте <em>{forSelf ? "сами" : "вместе"}</em>
+            {forSelf ? "Попробуйте сами" : "Попробуйте вместе"}
           </h2>
           <p data-reveal="copy" className="lead mt-3">
             {forSelf
@@ -129,7 +128,6 @@ export function Application({ forSelf }: StoryProps) {
               : "Расскажем, как познакомить близкого с Silver AI и что попробовать вместе."}
           </p>
           <PhotoPlaceholder
-            scene="evening"
             reveal
             className="mt-6 aspect-[342/184] rounded-2xl md:aspect-[530/234] md:rounded-[1.125rem]"
           />

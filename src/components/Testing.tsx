@@ -111,7 +111,7 @@ export function Testing({ forSelf }: StoryProps) {
               Перед тестированием
             </p>
             <h2 data-reveal="title" className="headline mt-3 lg:mt-4">
-              Частые <em>вопросы</em>
+              Частые вопросы
             </h2>
           </div>
           <dl>

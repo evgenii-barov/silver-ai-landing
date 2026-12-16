@@ -1,5 +1,4 @@
-import { PhotoPlaceholder, VoiceLines } from "./Illustration";
-import { Heading, type StoryProps } from "./Common";
+import { Heading, PhotoPlaceholder, type StoryProps } from "./Common";
 
 const signals = [
   {
@@ -77,28 +76,24 @@ export function Care({ forSelf }: StoryProps) {
     <>
       <section id="help" className="bg-(--light)">
         <div className={forSelf ? "wrap block-pad pt-0" : "wrap block-pad"}>
-          <div className="care-heading">
-            <Heading
-              label="Сценарий заботы"
-              title={
-                <>
-                  {forSelf ? "Когда вам" : "Когда близкому"} нужна <em>помощь</em>
-                </>
-              }
-              intro={
-                forSelf
-                  ? "Вы можете позвать родных голосом. А на резкий звук дома Silver AI может отреагировать сам."
-                  : "Близкий может попросить о помощи сам. А если дома раздастся резкий звук, Silver AI может предупредить вас."
-              }
-            />
-            <div data-reveal="media" className="hidden md:block">
-              <VoiceLines className="voice-art" />
-            </div>
-          </div>
-          <div className="care-pair mt-8 grid gap-4 md:grid-cols-2 lg:gap-[2vw]">
-            <article data-reveal="rise" className="bg-white">
+          <Heading
+            label="Сценарий заботы"
+            title={forSelf ? "Когда вам нужна помощь" : "Когда близкому нужна помощь"}
+            intro={
+              forSelf
+                ? "Вы можете позвать родных голосом. А на резкий звук дома Silver AI может отреагировать сам."
+                : "Близкий может попросить о помощи сам. А если дома раздастся резкий звук, Silver AI может предупредить вас."
+            }
+          />
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:gap-[2vw]">
+            <article
+              data-reveal="rise"
+              className="rounded-[1.125rem] border border-(--line) bg-white px-5 py-4.5 lg:rounded-3xl lg:px-7 lg:py-[1.4375rem]"
+            >
               <p className="eyebrow font-medium">01 &nbsp;/&nbsp; Голосовая просьба</p>
-              <h3 className="mb-2">«Помоги мне»</h3>
+              <h3 className="my-2 text-[1.625rem]/[2.0625rem] font-bold lg:text-[2rem]/[2.4375rem]">
+                «Помоги мне»
+              </h3>
               <p className="copy font-normal">
                 {forSelf
                   ? "Скажите эти слова вслух. Колонка ответит вам голосом."
@@ -110,9 +105,14 @@ export function Care({ forSelf }: StoryProps) {
                   : "Колонка поможет близкому связаться с вами."}
               </p>
             </article>
-            <article data-reveal="rise" className="text-white">
+            <article
+              data-reveal="rise"
+              className="flex flex-col rounded-[1.125rem] bg-(--navy) px-5 py-4.5 text-white lg:rounded-3xl lg:px-7 lg:py-[1.4375rem]"
+            >
               <p className="eyebrow font-medium text-(--silver)">02 &nbsp;/&nbsp; Тревожный звук</p>
-              <h3 className="mb-2">Слышен резкий звук</h3>
+              <h3 className="my-2 text-[1.625rem]/[2.0625rem] font-bold lg:text-[2rem]/[2.4375rem]">
+                Слышен резкий звук
+              </h3>
               <p className="copy grow font-normal text-(--silver)">
                 Камера или колонка могут распознать звук, похожий на падение или крик.
               </p>
@@ -161,12 +161,11 @@ export function Audience({ forSelf }: StoryProps) {
             <h2 data-reveal="title" className="headline mt-3.5 lg:mt-6">
               Ближе
               <br />
-              <em>друг к другу</em>
+              друг к другу
             </h2>
             <PhotoPlaceholder
               reveal
-              scene="orbit"
-              className="absolute inset-x-0 top-0 -z-10 h-[min(91vw,24.375rem)] md:h-full md:w-[48%]"
+              className="absolute inset-x-0 top-0 -z-10 h-[min(91vw,24.375rem)] items-end pb-16 md:h-full md:w-[48%] md:items-center md:pb-0"
             />
           </div>
           <div className="mt-9 divide-y divide-(--line) border-t border-(--line) pb-14 md:pb-0 lg:mt-16">
@@ -221,17 +220,7 @@ export function Moments({ forSelf }: StoryProps) {
         <Heading
           dark
           label="Сценарии общения"
-          title={
-            forSelf ? (
-              <>
-                С чего начать <em>разговор</em>
-              </>
-            ) : (
-              <>
-                Три <em>тёплых</em> момента дня
-              </>
-            )
-          }
+          title={forSelf ? "С чего начать разговор" : "Три тёплых момента дня"}
           intro={
             forSelf
               ? "Выберите любую фразу или начните по-своему."
@@ -241,10 +230,7 @@ export function Moments({ forSelf }: StoryProps) {
         <div className="triptych mt-7 gap-y-6 lg:mt-10">
           {moments.map(([label, title, text], i) => (
             <article data-reveal="rise" key={label}>
-              <PhotoPlaceholder
-                scene={i === 0 ? "voyage" : i === 1 ? "music" : "together"}
-                className="mb-4.5 aspect-[342/204] rounded-2xl md:aspect-[380/230] md:rounded-[1.125rem]"
-              />
+              <PhotoPlaceholder className="mb-4.5 aspect-[342/204] rounded-2xl md:aspect-[380/230] md:rounded-[1.125rem]" />
               <p className="eyebrow text-white">
                 0{i + 1} &nbsp; / &nbsp; {label}
               </p>

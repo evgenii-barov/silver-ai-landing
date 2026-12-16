@@ -1,8 +1,37 @@
-import type { ReactNode } from "react";
 import logo from "../assets/logo.svg";
 
 export interface StoryProps {
   forSelf: boolean;
+}
+
+export function PhotoPlaceholder({
+  className = "",
+  reveal = false,
+}: {
+  className?: string;
+  reveal?: boolean;
+}) {
+  return (
+    <div
+      data-reveal={reveal ? "media" : undefined}
+      aria-hidden="true"
+      className={`grid place-items-center bg-linear-to-br from-white/75 via-(--mist) to-(--silver) text-[#8195b7] ${className}`}
+    >
+      <svg
+        aria-hidden="true"
+        width="48"
+        height="48"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+      >
+        <rect x="4" y="7" width="40" height="34" rx="6" />
+        <circle cx="16" cy="18" r="4" />
+        <path d="m5 35 10-9 6 6 11-12 12 13" strokeLinejoin="round" />
+      </svg>
+    </div>
+  );
 }
 
 export function Logo() {
@@ -29,7 +58,7 @@ export function ApplyLink({ className = "" }: { className?: string }) {
 
 interface HeadingProps {
   label: string;
-  title: ReactNode;
+  title: string;
   intro?: string;
   dark?: boolean;
 }
