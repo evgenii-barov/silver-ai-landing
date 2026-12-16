@@ -1,40 +1,47 @@
-import { Heading, PhotoPlaceholder } from "./Common";
+import { Heading, PhotoPlaceholder, type StoryProps } from "./Common";
 
 const signals = [
   {
     name: "Звук дома",
+    personal: "Родные могут позвонить и спросить, всё ли у вас в порядке.",
     meaning: "Звук похож на падение или крик. Сигнал не подтверждает, что произошло.",
     action: "Спросите близкого, всё ли в порядке.",
   },
   {
     name: "Часы за пределами зоны дома",
+    personal: "Близкие могут уточнить, где вы и когда вернётесь.",
     meaning: "Часы вне зоны дома. Это не обязательно опасность.",
     action: "Если тревожно, позвоните и уточните, где близкий.",
     short: "Позвоните близкому, если тревожно.",
   },
   {
     name: "Ритм дыхания ночью",
+    personal: "Родные могут спросить, как вы себя чувствуете.",
     meaning: "Ритм изменился. Причину сигнал не объясняет.",
     action: "Спросите близкого, как он себя чувствует.",
   },
 ];
 
-function Signals() {
+function Signals({ forSelf }: StoryProps) {
   const row = "grid gap-1.5 md:grid-cols-[1fr_1.47fr_1.56fr] md:gap-6";
   return (
     <section id="signals" className="wrap block-pad">
       <Heading
         label="Уведомления"
-        title="Как понять сигнал"
-        intro="Сигнал — повод узнать, как дела у близкого."
+        title={forSelf ? "Что узнают родные" : "Как понять сигнал"}
+        intro={
+          forSelf
+            ? "По сигналу близкие поймут, когда стоит вам позвонить."
+            : "Сигнал — повод узнать, как дела у близкого."
+        }
       />
       <div className="my-[1.375rem] lg:my-[1.875rem]">
         <div className={`${row} eyebrow hidden pb-4 md:grid`}>
           <p>Сигнал</p>
           <p>Что это значит</p>
-          <p>Первый шаг</p>
+          <p>{forSelf ? "Что могут сделать родные" : "Первый шаг"}</p>
         </div>
-        {signals.map(({ name, meaning, action, short }) => (
+        {signals.map(({ name, meaning, action, short, personal }) => (
           <article
             data-reveal="rise"
             key={name}
@@ -43,7 +50,9 @@ function Signals() {
             <h3 className="text-[1.375rem]/[1.8125rem] font-bold lg:text-[1.4375rem]">{name}</h3>
             <p className="text-(--body)">{meaning}</p>
             <p className="font-bold">
-              {short ? (
+              {forSelf ? (
+                personal
+              ) : short ? (
                 <>
                   <span className="md:hidden">{short}</span>
                   <span className="hidden md:inline">{action}</span>
@@ -62,15 +71,19 @@ function Signals() {
   );
 }
 
-export function Care() {
+export function Care({ forSelf }: StoryProps) {
   return (
     <>
       <section id="help" className="bg-(--light)">
-        <div className="wrap block-pad pt-0">
+        <div className={forSelf ? "wrap block-pad pt-0" : "wrap block-pad"}>
           <Heading
             label="Сценарий заботы"
-            title="Когда близкому нужна помощь"
-            intro="Просьба и сигнал — разные ситуации. В обеих важно связаться с человеком."
+            title={forSelf ? "Когда вам нужна помощь" : "Когда близкому нужна помощь"}
+            intro={
+              forSelf
+                ? "Вы можете позвать родных голосом. А на резкий звук дома Silver AI может отреагировать сам."
+                : "Близкий может попросить о помощи сам. А если дома раздастся резкий звук, Silver AI может предупредить вас."
+            }
           />
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:gap-[2vw]">
             <article
@@ -82,10 +95,14 @@ export function Care() {
                 «Помоги мне»
               </h3>
               <p className="copy font-normal">
-                Близкий произносит просьбу вслух. Колонка отвечает голосом.
+                {forSelf
+                  ? "Скажите эти слова вслух. Колонка ответит вам голосом."
+                  : "Близкий произносит просьбу вслух. Колонка отвечает голосом."}
               </p>
               <p className="mt-1.5 border-t border-(--line) pt-3 text-(--brand) lg:text-lg/6">
-                Поможет связаться с родными.
+                {forSelf
+                  ? "Колонка поможет вам связаться с родными."
+                  : "Колонка поможет близкому связаться с вами."}
               </p>
             </article>
             <article
@@ -100,7 +117,9 @@ export function Care() {
                 Камера или колонка могут распознать звук, похожий на падение или крик.
               </p>
               <p className="mt-1.5 border-t border-white/30 pt-3 lg:text-lg/6">
-                Близкие могут получить уведомление. Первый шаг — связаться с человеком.
+                {forSelf
+                  ? "Родные могут получить уведомление и позвонить вам."
+                  : "Если придёт уведомление, позвоните близкому и спросите, всё ли в порядке."}
               </p>
             </article>
           </div>
@@ -109,7 +128,7 @@ export function Care() {
           </p>
         </div>
       </section>
-      <Signals />
+      <Signals forSelf={forSelf} />
     </>
   );
 }
@@ -119,13 +138,18 @@ const prompts = [
   ["Сверьте ожидания", "«Если придёт сигнал, тебе лучше позвонить или предложить помощь?»"],
   ["Договоритесь, кто позвонит", "«Кто позвонит первым, а кто подменит?»"],
 ];
+const selfPrompts = [
+  ["Расскажите о своих планах", "«Сначала я хочу попробовать поговорить с колонкой»."],
+  ["Объясните, что вам удобно", "«Если получишь уведомление, сначала позвони мне»."],
+  ["Выберите, кому позвонить", "«А с кем мне связаться, если ты будешь на работе?»"],
+];
 const moments = [
   ["Воспоминания", "Вспомнить", "«Давай поговорим о моём первом путешествии»"],
   ["Музыка", "Подпеть", "«Эту песню мы пели с друзьями. Давай вспомним её»"],
   ["Поддержка", "Обсудить", "«Волнуюсь перед звонком. Помоги собраться с мыслями»"],
 ];
 
-export function Audience() {
+export function Audience({ forSelf }: StoryProps) {
   return (
     <>
       <section id="audience" className="relative isolate md:grid md:min-h-[42vw] md:items-center">
@@ -165,12 +189,16 @@ export function Audience() {
           <div>
             <Heading
               label="Перед тестированием"
-              title="О чём договориться с близким"
-              intro="Начните с того, что важно близкому."
+              title={forSelf ? "Что обсудить с родными" : "О чём договориться с близким"}
+              intro={
+                forSelf
+                  ? "Решите вместе, в каких ситуациях вам нужна помощь."
+                  : "Начните с того, что важно близкому."
+              }
             />
           </div>
           <div className="grid gap-4">
-            {prompts.map(([title, text]) => (
+            {(forSelf ? selfPrompts : prompts).map(([title, text]) => (
               <article data-reveal="rise" className="border-t border-(--line) pt-3" key={title}>
                 <h3 className="text-[1.3125rem]/[1.6875rem] font-bold lg:text-2xl/[1.875rem]">
                   {title}
@@ -181,31 +209,40 @@ export function Audience() {
           </div>
         </div>
       </section>
-      <section id="moments" className="bg-(--navy) text-white">
-        <div className="wrap block-pad">
-          <Heading
-            dark
-            label="Сценарии общения"
-            title="Три тёплых момента дня"
-            intro="Вот как может начаться разговор."
-          />
-          <div className="triptych mt-7 gap-y-6 lg:mt-10">
-            {moments.map(([label, title, text], i) => (
-              <article data-reveal="rise" key={label}>
-                <PhotoPlaceholder className="mb-4.5 aspect-[342/204] rounded-2xl md:aspect-[380/230] md:rounded-[1.125rem]" />
-                <p className="eyebrow text-white">
-                  0{i + 1} &nbsp; / &nbsp; {label}
-                </p>
-                <h3 className="mt-[0.4375rem] mb-[0.1875rem] text-2xl/[1.875rem] font-bold lg:text-[1.6875rem]/[2.125rem]">
-                  {title}
-                </h3>
-                <p className="lg:text-[1.0625rem]/[1.5625rem]">{text}</p>
-              </article>
-            ))}
-          </div>
-          <p className="mt-5 text-sm/6 md:hidden">Доступные сценарии можно уточнить перед тестом.</p>
-        </div>
-      </section>
     </>
+  );
+}
+
+export function Moments({ forSelf }: StoryProps) {
+  return (
+    <section id="moments" className="bg-(--navy) text-white">
+      <div className="wrap block-pad">
+        <Heading
+          dark
+          label="Сценарии общения"
+          title={forSelf ? "С чего начать разговор" : "Три тёплых момента дня"}
+          intro={
+            forSelf
+              ? "Выберите любую фразу или начните по-своему."
+              : "Вот как ваш близкий может начать разговор."
+          }
+        />
+        <div className="triptych mt-7 gap-y-6 lg:mt-10">
+          {moments.map(([label, title, text], i) => (
+            <article data-reveal="rise" key={label}>
+              <PhotoPlaceholder className="mb-4.5 aspect-[342/204] rounded-2xl md:aspect-[380/230] md:rounded-[1.125rem]" />
+              <p className="eyebrow text-white">
+                0{i + 1} &nbsp; / &nbsp; {label}
+              </p>
+              <h3 className="mt-[0.4375rem] mb-[0.1875rem] text-2xl/[1.875rem] font-bold lg:text-[1.6875rem]/[2.125rem]">
+                {title}
+              </h3>
+              <p className="lg:text-[1.0625rem]/[1.5625rem]">{text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-5 text-sm/6 md:hidden">Доступные сценарии можно уточнить перед тестом.</p>
+      </div>
+    </section>
   );
 }

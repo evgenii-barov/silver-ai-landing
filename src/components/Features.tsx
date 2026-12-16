@@ -1,38 +1,40 @@
-import camera from "../assets/camera.png";
-import speaker from "../assets/speaker.png";
-import watch from "../assets/watch.png";
-import cameraCard from "../assets/camera-card.png";
-import speakerCard from "../assets/speaker-card.png";
-import watchCard from "../assets/watch-card.png";
+import camera from "../assets/upscaled/camera.webp";
+import speaker from "../assets/upscaled/speaker.webp";
+import watch from "../assets/upscaled/watch.webp";
 import zone from "../assets/zone.svg";
 import zoneSmall from "../assets/zone-mobile.svg";
 import rhythm from "../assets/rhythm.svg";
 import rhythmSmall from "../assets/rhythm-mobile.svg";
-import { Heading } from "./Common";
+import { Heading, type StoryProps } from "./Common";
 
 const products = [
   {
-    image: speakerCard,
+    image: speaker,
+    personal: "Поговорите о том, что вам интересно, или попросите помочь связаться с родными.",
     label: "Дома · разговор",
     title: "Колонка",
     description: "Можно просто поговорить или попросить о помощи. Достаточно обратиться голосом.",
   },
   {
-    image: watchCard,
+    image: watch,
+    personal: "Наденьте часы на прогулку. Так близкие смогут узнать, где вы.",
     label: "На прогулке · часы",
     title: "Часы",
     description:
-      "Помогают родным узнать местоположение близкого. Если он покинет зону дома, близкие могут получить уведомление.",
+      "Вы можете узнать, где близкий, и получить уведомление, если он выйдет за пределы зоны дома.",
   },
   {
-    image: cameraCard,
+    image: camera,
+    personal:
+      "Если дома раздастся звук, похожий на падение или крик, родные могут получить уведомление.",
     label: "Дома · звук",
     title: "Камера",
-    description: "Может распознать звук, похожий на падение или крик. Близкие получат уведомление.",
+    description:
+      "Может распознать звук, похожий на падение или крик. Близкие могут получить уведомление.",
   },
 ];
 
-function Reminder() {
+function Reminder({ forSelf }: StoryProps) {
   const fields = [
     ["Для чего", "Пояснение к назначению"],
     ["Когда", "Время по схеме врача"],
@@ -52,8 +54,9 @@ function Reminder() {
       </div>
       <div>
         <p data-reveal="copy" className="lead">
-          В напоминании видно, для чего назначено лекарство, когда и сколько его принять. Приём можно
-          отметить.
+          {forSelf
+            ? "В напоминании вы увидите время приёма и дозу из назначения врача. Когда примете лекарство, это можно отметить."
+            : "Близкий может свериться с назначением врача и отметить, что принял лекарство."}
         </p>
         <div
           data-reveal="detail"
@@ -81,7 +84,7 @@ function Reminder() {
   );
 }
 
-function Location() {
+function Location({ forSelf }: StoryProps) {
   return (
     <section id="location" className="bg-(--brand) text-white">
       <div className="wrap block-pad grid items-center gap-5 md:grid-cols-2 md:gap-[7%]">
@@ -90,19 +93,24 @@ function Location() {
             На прогулке &nbsp; / &nbsp; Часы
           </p>
           <h2 data-reveal="title" className="display mt-3.5 md:mt-6">
-            Где сейчас
-            <br />
-            близкий?
+            {forSelf ? (
+              <>
+                Я на
+                <br />
+                прогулке
+              </>
+            ) : (
+              <>
+                Где сейчас
+                <br />
+                близкий?
+              </>
+            )}
           </h2>
           <p data-reveal="copy" className="lead mt-4 text-white lg:mt-7">
-            <span className="md:hidden">
-              По часам родные могут узнать, где близкий. Если часы окажутся вне зоны дома, может прийти
-              уведомление.
-            </span>
-            <span className="hidden md:inline">
-              Часы позволяют отслеживать, где находится близкий. При выходе за пределы установленной зоны
-              (дома) приходит оповещение.
-            </span>
+            {forSelf
+              ? "Наденьте часы, когда идёте гулять. Близкие смогут узнать, где вы, и получить уведомление, если вы выйдете за пределы зоны дома."
+              : "По часам вы можете узнать, где сейчас близкий. Если он выйдет за пределы зоны дома, вам может прийти уведомление."}
           </p>
           <p data-reveal="detail" className="caption mt-2 text-white">
             Условное изображение часов
@@ -112,11 +120,11 @@ function Location() {
           <img
             data-reveal="media"
             src={watch}
-            width="385"
-            height="340"
+            width="1335"
+            height="1178"
             alt=""
             loading="lazy"
-            className="aspect-[342/176] w-full rounded-[1.0625rem] object-cover object-[center_45%] md:aspect-[385/340] md:w-[122.6%] md:max-w-none md:justify-self-start md:rounded-none"
+            className="aspect-[342/176] w-full rounded-[1.0625rem] object-cover object-[center_45%] md:aspect-[385/340] md:w-[122.6%] md:max-w-none md:justify-self-start md:rounded-3xl"
           />
           <picture data-reveal="detail" className="z-10 w-[91.23%] md:w-full md:translate-y-[5%]">
             <source media="(max-width: 767px)" srcSet={zoneSmall} />
@@ -133,7 +141,7 @@ function Location() {
   );
 }
 
-function HomeSounds() {
+function HomeSounds({ forSelf }: StoryProps) {
   return (
     <section
       id="sounds"
@@ -149,22 +157,17 @@ function HomeSounds() {
           звук дома
         </h2>
         <p data-reveal="copy" className="lead mt-2.5 lg:mt-4.5">
-          <span className="md:hidden">
-            Если камера или колонка распознают звук, похожий на падение или крик, близкие могут получить
-            уведомление.
-          </span>
-          <span className="hidden md:inline">
-            Встроенный ИИ анализирует данные, поступающие с камеры и колонки, и отслеживает текущую
-            ситуацию. Если фиксируется падение или крик, родные получат уведомление.
-          </span>
+          {forSelf
+            ? "Если камера или колонка услышат звук, похожий на падение или крик, ваши родные могут получить уведомление и позвонить вам."
+            : "Если камера или колонка распознают звук, похожий на падение или крик, вам может прийти уведомление."}
         </p>
       </div>
       <figure data-reveal="media" className="self-center md:col-start-2 md:row-span-2 md:row-start-1">
         <div className="close-up overflow-clip rounded-3xl">
           <img
             src={camera}
-            width="471"
-            height="362"
+            width="1430"
+            height="1100"
             alt=""
             loading="lazy"
             className="aspect-[342/170] w-full object-cover object-top md:aspect-[471/362]"
@@ -176,7 +179,7 @@ function HomeSounds() {
         data-reveal="detail"
         className="grid gap-1 self-start rounded-[0.875rem] border border-(--brand)/20 bg-(--light) px-4 py-3 text-(--navy)"
       >
-        <p className="eyebrow leading-4">Пример уведомления</p>
+        <p className="eyebrow leading-4">{forSelf ? "Что увидят родные" : "Пример уведомления"}</p>
         <p className="text-lg/6 font-bold lg:text-xl/[1.5625rem]">
           Дома слышен звук, похожий на падение
         </p>
@@ -188,7 +191,7 @@ function HomeSounds() {
   );
 }
 
-function Breathing() {
+function Breathing({ forSelf }: StoryProps) {
   return (
     <section id="breathing" className="bg-(--night) text-(--silver)">
       <div className="wrap block-pad grid items-center gap-5 md:grid-cols-2 md:gap-[6%]">
@@ -202,13 +205,9 @@ function Breathing() {
             во сне
           </h2>
           <p data-reveal="copy" className="copy mt-5.5 text-inherit">
-            <span className="md:hidden">
-              Silver AI следит за ритмом дыхания ночью. Если он необычно изменится, близкие могут
-              получить уведомление.
-            </span>
-            <span className="hidden md:inline">
-              Если произойдут тревожные изменения, приложение оповестит родных.
-            </span>
+            {forSelf
+              ? "Пока вы спите, Silver AI следит за ритмом дыхания. Если ритм необычно изменится, родным может прийти уведомление."
+              : "Если ночью ритм дыхания близкого необычно изменится, Silver AI может сообщить вам об этом."}
           </p>
         </div>
         <figure data-reveal="media">
@@ -234,7 +233,7 @@ function Breathing() {
   );
 }
 
-export function Features() {
+export function Features({ forSelf }: StoryProps) {
   return (
     <>
       <section id="features" className="bg-(--neutral)">
@@ -244,11 +243,12 @@ export function Features() {
               Голосовая помощь &nbsp; / &nbsp; Колонка
             </p>
             <h2 data-reveal="title" className="display mt-5 lg:mt-12">
-              «Поговорим?»
+              {forSelf ? "«Поговорим?»" : "«Помоги мне»"}
             </h2>
             <p data-reveal="copy" className="lead mt-[1.0625rem] max-w-[38ch] lg:mt-[2.1875rem]">
-              Расскажите, как прошёл день. Если нужна помощь, скажите «Помоги мне» — колонка поможет
-              связаться с близкими.
+              {forSelf
+                ? "Расскажите, как прошёл день. Если нужна помощь, скажите «Помоги мне». Колонка поможет связаться с близкими."
+                : "Близкому достаточно произнести эти слова. Колонка ответит голосом и поможет связаться с вами."}
             </p>
             <p data-reveal="detail" className="caption mt-2 lg:mt-14">
               Условное изображение колонки
@@ -260,8 +260,8 @@ export function Features() {
           >
             <img
               src={speaker}
-              width="690"
-              height="456"
+              width="1544"
+              height="1019"
               className="aspect-[390/200] w-full object-cover object-top md:h-full"
               alt=""
               loading="lazy"
@@ -269,10 +269,10 @@ export function Features() {
           </div>
         </div>
       </section>
-      <Reminder />
-      <Location />
-      <HomeSounds />
-      <Breathing />
+      <Reminder forSelf={forSelf} />
+      <Location forSelf={forSelf} />
+      <HomeSounds forSelf={forSelf} />
+      <Breathing forSelf={forSelf} />
       <section id="devices" className="bg-(--light)">
         <div className="wrap block-pad">
           <Heading
@@ -281,7 +281,7 @@ export function Features() {
             intro="Колонка для разговора, часы и камера для связи с близкими."
           />
           <div className="triptych mt-6 lg:mt-7.5">
-            {products.map(({ image, label, title, description }) => (
+            {products.map(({ image, label, title, description, personal }) => (
               <article
                 data-reveal="rise"
                 key={title}
@@ -300,7 +300,7 @@ export function Features() {
                   <h3 className="my-1.5 text-2xl/[1.875rem] font-bold lg:text-[1.75rem]/[2.125rem]">
                     {title}
                   </h3>
-                  <p className="text-(--body)">{description}</p>
+                  <p className="text-(--body)">{forSelf ? personal : description}</p>
                 </div>
               </article>
             ))}

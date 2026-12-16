@@ -1,5 +1,9 @@
 import logo from "../assets/logo.svg";
 
+export interface StoryProps {
+  forSelf: boolean;
+}
+
 export function PhotoPlaceholder({
   className = "",
   reveal = false,

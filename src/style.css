@@ -60,7 +60,44 @@
     text-align: center;
     background: linear-gradient(150deg, white, #f3f5fa);
   }
-  .hero-content { padding-block: 2.5rem 2rem; }
+  .hero-content { padding-block: 1.75rem 2rem; }
+  .audience-switch {
+    display: flex;
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 0.25rem;
+    border-radius: 3rem;
+    background: white;
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 16px #14285509;
+  }
+  .audience-switch label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-inline: 1.125rem;
+    min-height: 2.75rem;
+    border-radius: 3rem;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .audience-switch svg { width: 1.25em; height: 1.25em; }
+  .audience-switch label:hover { background: var(--light); }
+  .audience-switch label:has(:checked) { background: var(--navy); color: white; }
+  .audience-switch label:has(:focus-visible) {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
+  @media (max-width: 24rem) {
+    .audience-switch label { gap: 0.375rem; padding-inline: 0.75rem; font-size: 0.9375rem; }
+  }
+  @media (max-width: 22rem) {
+    .audience-switch svg { display: none; }
+  }
   .hero h1 {
     display: flex;
     flex-direction: column;
@@ -111,10 +148,11 @@
     .hero-content {
       position: relative;
       z-index: 1;
-      padding-block: 2.5vw 5vw;
+      padding-block: 1.9vw 4.65vw;
       padding-right: 50%;
     }
-    .hero h1 { font-size: 5.65vw; margin-block: 1.45vw; }
+    .audience-switch { margin-inline: 0; }
+    .hero h1 { font-size: 5.45vw; margin-block: 1.35vw; }
     .hero-intro { margin: 0; font-size: clamp(1.0625rem, 1.55vw, 2rem); }
     .hero .cta { margin-top: 2vw; min-height: clamp(3.25rem, 4.5vw, 4rem); font-size: 1.0625rem; }
     .hero-visual {

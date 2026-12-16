@@ -1,5 +1,5 @@
 import { type SubmitEvent, useState } from "react";
-import { Logo, PhotoPlaceholder } from "./Common";
+import { Logo, PhotoPlaceholder, type StoryProps } from "./Common";
 
 const endpoint = import.meta.env.VITE_FORM_ENDPOINT?.trim();
 const messages = {
@@ -111,7 +111,7 @@ function ContactForm() {
   );
 }
 
-export function Application() {
+export function Application({ forSelf }: StoryProps) {
   return (
     <section id="apply" className="bg-(--mist)">
       <div className="wrap block-pad grid items-center gap-6 md:grid-cols-2 md:gap-[6%]">
@@ -120,10 +120,12 @@ export function Application() {
             Заявка на тестирование
           </p>
           <h2 data-reveal="title" className="headline mt-[0.6875rem] lg:mt-5">
-            Начните с разговора
+            {forSelf ? "Попробуйте сами" : "Попробуйте вместе"}
           </h2>
           <p data-reveal="copy" className="lead mt-3">
-            Расскажем, как попробовать голосового помощника.
+            {forSelf
+              ? "Расскажем, как начать разговор с голосовым помощником."
+              : "Расскажем, как познакомить близкого с Silver AI и что попробовать вместе."}
           </p>
           <PhotoPlaceholder
             reveal
