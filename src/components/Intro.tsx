@@ -81,16 +81,9 @@ function AudienceSwitch({ forSelf, onChoose }: IntroProps) {
   );
 }
 
-function Navigation({ mobile = false }: { mobile?: boolean }) {
+function Navigation() {
   return (
-    <nav
-      aria-label="Разделы сайта"
-      className={
-        mobile
-          ? "wrap grid grid-cols-2 justify-items-center gap-y-0.5 border-t border-(--line) py-1.5 sm:grid-cols-4 lg:hidden"
-          : "hidden gap-[0.1875rem] lg:flex"
-      }
-    >
+    <nav aria-label="Разделы сайта" className="hidden gap-[0.1875rem] lg:flex">
       {links.map(([id, text]) => (
         <a key={id} href={`#${id}`} className="nav-link w-30 lg:max-xl:w-28">
           {text}
@@ -100,7 +93,129 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
   );
 }
 
-export function Header() {
+function MobileMenu({ forSelf }: StoryProps) {
+  const menu = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const conversationLink = ["conversation", "Общение с Silver AI"];
+  const signalsLink = ["signals", "Уведомления"];
+  const devicesLink = ["devices", "Устройства"];
+  const sections = [
+    ...(forSelf
+      ? [conversationLink, links[0], devicesLink, signalsLink]
+      : [signalsLink, links[0], devicesLink, conversationLink]),
+    ...links.slice(2),
+    ["faq", "Частые вопросы"],
+  ];
+
+  useEffect(() => {
+    const dialog = menu.current;
+    const desktop = matchMedia("(min-width: 64rem)");
+    function close() {
+      dialog?.close();
+    }
+    function dismiss(event: MouseEvent) {
+      if (event.target === dialog || (event.target instanceof Element && event.target.closest("a"))) {
+        close();
+      }
+    }
+    dialog?.addEventListener("click", dismiss);
+    desktop.addEventListener("change", close);
+    window.addEventListener("popstate", close);
+    window.addEventListener("pagehide", close);
+    // On short screens a jump can skip the CTA without it ever entering the viewport.
+    const heroContent = document.querySelector(".hero-content");
+    const observer = new IntersectionObserver(([entry]) => {
+      setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+    });
+    if (heroContent) observer.observe(heroContent);
+    return () => {
+      observer.disconnect();
+      dialog?.removeEventListener("click", dismiss);
+      desktop.removeEventListener("change", close);
+      window.removeEventListener("popstate", close);
+      window.removeEventListener("pagehide", close);
+    };
+  }, []);
+
+  return (
+    <div className="mobile-tools lg:hidden">
+      {pastHero && (
+        <a className="quick-apply" href="#apply">
+          Оставить заявку
+        </a>
+      )}
+      <button
+        type="button"
+        className="menu-toggle"
+        aria-label="Открыть меню"
+        aria-expanded={open}
+        aria-controls="mobile-menu"
+        aria-haspopup="dialog"
+        onClick={() => {
+          menu.current?.showModal();
+          setOpen(true);
+        }}
+      >
+        {!pastHero && <span>Меню</span>}
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M3 8h18M3 16h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </button>
+      <dialog
+        className="mobile-menu"
+        id="mobile-menu"
+        data-lenis-prevent=""
+        aria-label="Меню сайта"
+        ref={menu}
+        onClose={() => setOpen(false)}
+      >
+        <div className="menu-panel">
+          <div className="wrap flex min-h-(--header-height) items-center justify-between">
+            <Logo />
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-label="Закрыть меню"
+              onClick={() => menu.current?.close()}
+            >
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="m5 5 14 14M19 5 5 19"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <nav className="wrap" aria-label="Разделы сайта">
+            {sections.map(([id, title]) => (
+              <a key={id} href={`#${id}`}>
+                {title}
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 12h14m-6-6 6 6-6 6"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            ))}
+          </nav>
+          <div className="wrap grid gap-3 pt-5">
+            <ApplyLink />
+            <IdeaButton className="flex" />
+          </div>
+        </div>
+      </dialog>
+    </div>
+  );
+}
+
+export function Header({ forSelf }: StoryProps) {
   const [scrolled, setScrolled] = useState(() => window.scrollY > 8);
 
   useEffect(() => {
@@ -117,9 +232,10 @@ export function Header() {
           <Logo />
         </div>
         <Navigation />
-        <div className="flex items-center gap-3">
+        <MobileMenu forSelf={forSelf} />
+        <div className="hidden items-center gap-3 lg:flex">
           <IdeaButton className="hidden xl:flex" />
-          <ApplyLink className="min-h-11 w-49.5 max-md:text-[0.9375rem] justify-self-end bg-(--tint) px-2 text-(--brand) lg:hover:text-white max-[370px]:w-auto max-[370px]:text-sm max-[370px]:shrink-0 lg:min-h-12 lg:w-auto lg:px-4 xl:px-6 lg:bg-(--brand) lg:text-white lg:hover:bg-(--navy)" />
+          <ApplyLink className="min-h-12 px-4 xl:px-6" />
         </div>
       </div>
     </header>
@@ -150,7 +266,7 @@ export function Intro({ forSelf, onChoose }: IntroProps) {
             </h1>
             <p className="hero-intro">
               {forSelf
-                ? "С Silver AI можно поболтать, вспомнить любимую песню или позвать родных на помощь."
+                ? "С Silver AI можно поболтать, вспомнить любимую песню или позвать родных на помощь."
                 : "Голосовой помощник для старших. Для разговоров, поддержки и связи с близкими."}
             </p>
           </div>
@@ -168,8 +284,7 @@ export function Intro({ forSelf, onChoose }: IntroProps) {
           <figcaption className="caption">Колонка, камера и часы · условное изображение</figcaption>
         </figure>
       </section>
-      <Navigation mobile />
-      <IdeaButton className="mx-auto my-4 flex xl:hidden" />
+      <IdeaButton className="mx-auto my-4 hidden lg:max-xl:flex" />
     </>
   );
 }

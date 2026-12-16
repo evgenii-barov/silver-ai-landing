@@ -80,6 +80,7 @@ function ContactForm() {
             className="field"
             name="name"
             autoComplete="name"
+            enterKeyHint="next"
             placeholder="Как к вам обращаться"
             maxLength={100}
             required
@@ -95,6 +96,8 @@ function ContactForm() {
             required
             maxLength={254}
             autoCapitalize="none"
+            enterKeyHint="send"
+            autoCorrect="off"
             spellCheck={false}
             onInput={(e) => e.currentTarget.setCustomValidity("")}
           />
@@ -117,18 +120,20 @@ export function Application({ forSelf }: StoryProps) {
   return (
     <section id="apply" className="bg-(--mist)">
       <div className="wrap block-pad grid items-center gap-6 md:grid-cols-2 md:gap-[6%]">
-        <div>
-          <p data-reveal="rise" className="eyebrow tracking-widest">
-            Заявка на тестирование
-          </p>
-          <h2 data-reveal="title" className="headline mt-[0.6875rem] lg:mt-5">
-            {forSelf ? "Попробуйте сами" : "Начните с разговора"}
-          </h2>
-          <p data-reveal="copy" className="lead mt-3">
-            {forSelf
-              ? "Расскажем, как начать разговор с голосовым помощником."
-              : "Расскажем, как попробовать голосового помощника."}
-          </p>
+        <div className="max-md:contents">
+          <div>
+            <p data-reveal="rise" className="eyebrow tracking-widest">
+              Заявка на тестирование
+            </p>
+            <h2 data-reveal="title" className="headline mt-[0.6875rem] lg:mt-5">
+              {forSelf ? "Попробуйте сами" : "Начните с разговора"}
+            </h2>
+            <p data-reveal="copy" className="lead mt-3">
+              {forSelf
+                ? "Расскажем, как начать разговор с голосовым помощником."
+                : "Расскажем, как попробовать голосового помощника."}
+            </p>
+          </div>
           <img
             data-reveal="media"
             src={together}
@@ -139,7 +144,7 @@ export function Application({ forSelf }: StoryProps) {
             loading="lazy"
             decoding="async"
             alt="Мама и взрослый сын вместе пробуют голосового помощника"
-            className="w-full object-cover mt-6 aspect-[342/184] rounded-2xl md:aspect-[530/234] md:rounded-[1.125rem]"
+            className="w-full object-cover max-md:order-last md:mt-6 aspect-[342/184] rounded-2xl md:aspect-[530/234] md:rounded-[1.125rem]"
           />
         </div>
         <ContactForm />

@@ -1,6 +1,15 @@
+import { useSyncExternalStore } from "react";
 import { ApplyLink, Heading, type StoryProps } from "./Common";
 
+const compact = window.matchMedia("(width < 48rem)");
+
+function subscribeToWidth(update: () => void) {
+  compact.addEventListener("change", update);
+  return () => compact.removeEventListener("change", update);
+}
+
 export function Testing({ forSelf }: StoryProps) {
+  const collapsible = useSyncExternalStore(subscribeToWidth, () => compact.matches);
   const steps = [
     ["Оставьте контакт", "Выберите, как с вами связаться: по телефону или по почте."],
     ["Свяжемся с вами", "Расскажем, как попробовать голосового помощника."],
@@ -58,10 +67,10 @@ export function Testing({ forSelf }: StoryProps) {
             Первый шаг
           </p>
           <h2 data-reveal="title" className="headline mt-3 lg:mt-4">
-            {forSelf ? "Как попробовать Silver AI" : "Как проходит знакомство"}
+            {forSelf ? "Как попробовать Silver AI" : "Как проходит знакомство"}
           </h2>
         </div>
-        <ol className="triptych mt-[2.6875rem] gap-y-0 md:col-span-2 lg:mt-18.5">
+        <ol className="triptych mt-6 gap-y-0 md:col-span-2 md:mt-[2.6875rem] lg:mt-18.5">
           {steps.map(([title, text], i) => (
             <li
               data-reveal="rise"
@@ -109,20 +118,31 @@ export function Testing({ forSelf }: StoryProps) {
               Частые вопросы
             </h2>
           </div>
-          <dl>
-            {questions.map(([question, answer]) => (
-              <div
-                data-reveal="rise"
-                key={question}
-                className="border-t border-(--line) py-5 last:pb-0 lg:py-[1.6875rem]"
-              >
-                <dt className="text-[1.1875rem]/[1.6875rem] tracking-[-0.01em] lg:text-2xl/[2.0625rem]">
-                  {question}
-                </dt>
-                <dd className="copy mt-[0.4375rem] lg:mt-[0.5625rem]">{answer}</dd>
-              </div>
-            ))}
-          </dl>
+          {collapsible ? (
+            <div className="mobile-faq">
+              {questions.map(([question, answer]) => (
+                <details key={question}>
+                  <summary>{question}</summary>
+                  <p className="copy pb-5">{answer}</p>
+                </details>
+              ))}
+            </div>
+          ) : (
+            <dl>
+              {questions.map(([question, answer]) => (
+                <div
+                  data-reveal="rise"
+                  key={question}
+                  className="border-t border-(--line) py-5 last:pb-0 lg:py-[1.6875rem]"
+                >
+                  <dt className="text-[1.1875rem]/[1.6875rem] tracking-[-0.01em] lg:text-2xl/[2.0625rem]">
+                    {question}
+                  </dt>
+                  <dd className="copy mt-[0.4375rem] lg:mt-[0.5625rem]">{answer}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </section>
     </>

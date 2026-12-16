@@ -32,7 +32,7 @@ export function App() {
 
   return (
     <>
-      <Header />
+      <Header forSelf={forSelf} />
       <main ref={(root) => (root ? observeReveals(root) : undefined)}>
         <Intro forSelf={forSelf} onChoose={chooseAudience} />
         {Object.entries(sections).map(([id, Section]) => (

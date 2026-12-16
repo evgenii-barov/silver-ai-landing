@@ -6,12 +6,12 @@ export interface StoryProps {
 
 export function Logo() {
   return (
-    <a className="shrink-0" href="#top">
+    <a className="flex min-h-11 shrink-0 items-center" href="#top" aria-label="Silver AI — к началу">
       <img
         src={logo}
         width="128"
         height="30"
-        className="w-24 min-[360px]:w-28 sm:w-32 md:w-36"
+        className="w-28 min-[360px]:w-32 sm:w-36"
         alt="Silver AI"
       />
     </a>
