@@ -1,4 +1,12 @@
-import { Heading, PhotoPlaceholder, type StoryProps } from "./Common";
+import family from "../assets/people/family.webp";
+import familySmall from "../assets/people/family-720.webp";
+import memories from "../assets/people/memories.webp";
+import memoriesSmall from "../assets/people/memories-720.webp";
+import music from "../assets/people/music.webp";
+import musicSmall from "../assets/people/music-720.webp";
+import support from "../assets/people/support.webp";
+import supportSmall from "../assets/people/support-720.webp";
+import { Heading, type StoryProps } from "./Common";
 
 const signals = [
   {
@@ -144,9 +152,30 @@ const selfPrompts = [
   ["Выберите, кому позвонить", "«А с кем мне связаться, если ты будешь на работе?»"],
 ];
 const moments = [
-  ["Воспоминания", "Вспомнить", "«Давай поговорим о моём первом путешествии»"],
-  ["Музыка", "Подпеть", "«Эту песню мы пели с друзьями. Давай вспомним её»"],
-  ["Поддержка", "Обсудить", "«Волнуюсь перед звонком. Помоги собраться с мыслями»"],
+  {
+    label: "Воспоминания",
+    title: "Вспомнить",
+    text: "«Давай поговорим о моём первом путешествии»",
+    image: memories,
+    small: memoriesSmall,
+    alt: "Женщина рассматривает старую фотографию с морского побережья",
+  },
+  {
+    label: "Музыка",
+    title: "Подпеть",
+    text: "«Эту песню мы пели с друзьями. Давай вспомним её»",
+    image: music,
+    small: musicSmall,
+    alt: "Пожилая пара танцует и подпевает любимой песне",
+  },
+  {
+    label: "Поддержка",
+    title: "Обсудить",
+    text: "«Волнуюсь перед звонком. Помоги собраться с мыслями»",
+    image: support,
+    small: supportSmall,
+    alt: "Женщина с улыбкой слушает собеседника по телефону у окна",
+  },
 ];
 
 export function Audience({ forSelf }: StoryProps) {
@@ -163,10 +192,22 @@ export function Audience({ forSelf }: StoryProps) {
               <br />
               друг к другу
             </h2>
-            <PhotoPlaceholder
-              reveal
-              className="absolute inset-x-0 top-0 -z-10 h-[min(91vw,24.375rem)] items-end pb-16 md:h-full md:w-[48%] md:items-center md:pb-0"
-            />
+            <div
+              data-reveal="media"
+              className="family-portrait absolute inset-x-0 top-0 -z-10 h-[min(91vw,24.375rem)] md:h-full md:w-[48%]"
+            >
+              <img
+                src={family}
+                srcSet={`${familySmall} 720w, ${family} 1254w`}
+                sizes="(min-width: 768px) 48vw, 100vw"
+                width="1254"
+                height="1254"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover md:object-[55%_48%]"
+                alt="Взрослая дочь обнимает отца, оба смеются"
+              />
+            </div>
           </div>
           <div className="mt-9 divide-y divide-(--line) border-t border-(--line) pb-14 md:pb-0 lg:mt-16">
             <article data-reveal="rise" className="pt-4 pb-8 lg:pt-5 lg:pb-10">
@@ -228,9 +269,19 @@ export function Moments({ forSelf }: StoryProps) {
           }
         />
         <div className="triptych mt-7 gap-y-6 lg:mt-10">
-          {moments.map(([label, title, text], i) => (
+          {moments.map(({ label, title, text, image, small, alt }, i) => (
             <article data-reveal="rise" key={label}>
-              <PhotoPlaceholder className="mb-4.5 aspect-[342/204] rounded-2xl md:aspect-[380/230] md:rounded-[1.125rem]" />
+              <img
+                src={image}
+                srcSet={`${small} 720w, ${image} 1619w`}
+                sizes="(min-width: 768px) 29vw, 91vw"
+                width="1619"
+                height="971"
+                loading="lazy"
+                decoding="async"
+                alt={alt}
+                className="w-full object-cover mb-4.5 aspect-[342/204] rounded-2xl md:aspect-[380/230] md:rounded-[1.125rem]"
+              />
               <p className="eyebrow text-white">
                 0{i + 1} &nbsp; / &nbsp; {label}
               </p>

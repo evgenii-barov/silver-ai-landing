@@ -43,6 +43,23 @@
 }
 
 @layer components {
+  @media (max-width: 47.999rem) {
+    .family-portrait {
+      overflow: clip;
+      background: var(--light);
+    }
+    .family-portrait img {
+      object-position: 55% calc(12.5rem - 42vw);
+      mask-image: radial-gradient(ellipse 85% 58% at 0% 5%, transparent 20%, #0002 51%, black 92%);
+    }
+  }
+  @media (max-width: 30rem) {
+    .family-portrait img {
+      margin-top: 3.75rem;
+      object-position: 55% 48%;
+      mask-image: linear-gradient(transparent, black 44%);
+    }
+  }
   .page-scrollbar { display: none; }
   @media (pointer: fine) and (forced-colors: none) {
     /* A native scrollbar can reserve an opaque gutter on Windows. Overlay the page instead. */

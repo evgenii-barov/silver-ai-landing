@@ -1,5 +1,7 @@
+import together from "../assets/people/together.webp";
+import togetherSmall from "../assets/people/together-720.webp";
 import { type SubmitEvent, useState } from "react";
-import { Logo, PhotoPlaceholder, type StoryProps } from "./Common";
+import { Logo, type StoryProps } from "./Common";
 
 const endpoint = import.meta.env.VITE_FORM_ENDPOINT?.trim();
 const messages = {
@@ -127,9 +129,17 @@ export function Application({ forSelf }: StoryProps) {
               ? "Расскажем, как начать разговор с голосовым помощником."
               : "Расскажем, как познакомить близкого с Silver AI и что попробовать вместе."}
           </p>
-          <PhotoPlaceholder
-            reveal
-            className="mt-6 aspect-[342/184] rounded-2xl md:aspect-[530/234] md:rounded-[1.125rem]"
+          <img
+            data-reveal="media"
+            src={together}
+            srcSet={`${togetherSmall} 720w, ${together} 1881w`}
+            sizes="(min-width: 768px) 43vw, 91vw"
+            width="1881"
+            height="836"
+            loading="lazy"
+            decoding="async"
+            alt="Мама и взрослый сын вместе пробуют голосового помощника"
+            className="w-full object-cover mt-6 aspect-[342/184] rounded-2xl md:aspect-[530/234] md:rounded-[1.125rem]"
           />
         </div>
         <ContactForm />

@@ -1,6 +1,8 @@
+import conversation from "../assets/people/conversation.webp";
+import conversationSmall from "../assets/people/conversation-720.webp";
 import { useEffect, useState } from "react";
 import devices from "../assets/upscaled/devices.webp";
-import { ApplyLink, Logo, PhotoPlaceholder, type StoryProps } from "./Common";
+import { ApplyLink, Logo, type StoryProps } from "./Common";
 
 const links = [
   ["features", "Возможности"],
@@ -199,7 +201,17 @@ export function Conversation({ forSelf }: StoryProps) {
           </blockquote>
         </div>
         <figure data-reveal="media" className="md:order-first">
-          <PhotoPlaceholder className="aspect-[342/257] rounded-[1.125rem] md:aspect-[653/433] md:rounded-3xl" />
+          <img
+            src={conversation}
+            srcSet={`${conversationSmall} 720w, ${conversation} 1536w`}
+            sizes="(min-width: 768px) 46vw, 91vw"
+            width="1536"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+            alt="Женщина за утренним кофе увлечённо беседует с колонкой Silver AI"
+            className="w-full object-cover object-[60%_center] aspect-[342/257] rounded-[1.125rem] md:aspect-[653/433] md:rounded-3xl"
+          />
           <figcaption className="caption mt-3">Иллюстрация сценария общения</figcaption>
         </figure>
       </div>
