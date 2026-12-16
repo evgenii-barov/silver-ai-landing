@@ -20,7 +20,12 @@
 }
 
 @layer base {
+  :root { --header-height: 4.6875rem; }
+  @media (min-width: 64rem) {
+    :root { --header-height: 5rem; }
+  }
   html {
+    scroll-padding-top: calc(var(--header-height) + 1px);
     font-size: clamp(100%, 55% + 0.5vw, 187.5%);
   }
   body {
@@ -37,6 +42,22 @@
 }
 
 @layer components {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: white;
+  }
+  .site-header[data-scrolled="true"] { background-color: rgb(255 255 255 / 95%); }
+  @supports (backdrop-filter: blur(1px)) {
+    .site-header {
+      backdrop-filter: blur(18px);
+    }
+    .site-header[data-scrolled="true"] { background-color: rgb(255 255 255 / 80%); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header { transition: background-color 320ms ease; }
+  }
   .wrap {
     width: calc(100% - 2 * var(--gutter));
     margin-inline: auto;

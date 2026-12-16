@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import devices from "../assets/upscaled/devices.webp";
 import { ApplyLink, Logo, PhotoPlaceholder, type StoryProps } from "./Common";
 
@@ -97,16 +98,25 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
 }
 
 export function Header() {
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 8);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
-    <header id="top" className="border-b border-(--line)">
-      <div className="wrap flex min-h-[4.6875rem] items-center justify-between lg:min-h-20">
+    <header className="site-header border-b border-(--line)" data-scrolled={scrolled}>
+      <div className="wrap flex min-h-(--header-height) items-center justify-between">
         <div className="flex">
           <Logo />
         </div>
         <Navigation />
         <div className="flex items-center gap-3">
           <IdeaButton className="hidden xl:flex" />
-          <ApplyLink className="min-h-11 w-49.5 max-md:text-[0.9375rem] justify-self-end bg-(--tint) px-2 text-(--brand) hover:text-white max-[370px]:w-auto max-[370px]:text-sm max-[370px]:shrink-0 lg:min-h-12 lg:w-auto lg:px-4 xl:px-6 lg:bg-(--brand) lg:text-white lg:hover:bg-(--navy)" />
+          <ApplyLink className="min-h-11 w-49.5 max-md:text-[0.9375rem] justify-self-end bg-(--tint) px-2 text-(--brand) lg:hover:text-white max-[370px]:w-auto max-[370px]:text-sm max-[370px]:shrink-0 lg:min-h-12 lg:w-auto lg:px-4 xl:px-6 lg:bg-(--brand) lg:text-white lg:hover:bg-(--navy)" />
         </div>
       </div>
     </header>
