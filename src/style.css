@@ -1,0 +1,49 @@
+@import 'tailwindcss' source('./');
+
+:root {
+  --ink: #10131b;
+  --body: #434b59;
+  --muted: #535d6e;
+  --brand: #1745ce;
+  --navy: #142855;
+  --night: #101829;
+  --light: #edf3ff;
+  --neutral: #f1f4f8;
+  --tint: #dde6ff;
+  --line: #ced5df;
+  --input: #7989a5;
+  --mist: #e4eaf4;
+  --silver: #d0dbf0;
+  --lavender: #c9bbff;
+  --panel-shadow: 0 10px 24px #14285512;
+}
+
+@layer base {
+  body {
+    font-family: 'Manrope Variable', sans-serif;
+    color: var(--ink);
+    background: white;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-[calc(100%-48px)] max-w-[1200px] max-[370px]:w-[calc(100%-32px)] md:w-[90%] xl:w-5/6; }
+  .block-pad { @apply py-11 lg:py-[66px]; }
+  .triptych { @apply grid gap-4 md:grid-cols-3 lg:gap-[30px]; }
+  .eyebrow { @apply text-xs/4.5 font-bold uppercase text-(--brand); }
+  .headline { @apply text-[clamp(30px,8.7vw,34px)] leading-[1.15] font-bold tracking-[-0.04em] md:text-[clamp(36px,3.7vw,53px)]; }
+  .display { @apply text-[clamp(36px,11vw,43px)] leading-[1.1] font-bold tracking-[-0.05em] md:text-[clamp(44px,5vw,72px)] md:leading-[1.06]; }
+  .subhead { @apply text-[27px]/[1.21] font-bold tracking-[-0.03em] md:text-[clamp(23px,2.52vw,34px)]; }
+  .copy { @apply text-[17px]/[25px] tracking-[-0.008em] text-(--body) lg:text-[19px]/7; }
+  .lead { @apply text-[17px]/[25px] tracking-[-0.01em] text-(--body) lg:text-[clamp(20px,1.67vw,24px)]/[1.375]; }
+  .caption { @apply text-sm/[21px] text-(--muted); }
+  .cta { @apply inline-flex min-h-[58px] items-center justify-center rounded-full bg-(--brand) px-6 text-base/[22px] font-bold text-white motion-safe:transition-colors hover:bg-(--navy) focus-visible:outline-(--brand); }
+  .nav-link { @apply grid min-h-12 place-items-center rounded-xl text-[15px]/[22px] font-bold hover:bg-(--light) hover:text-(--brand); }
+  .field { @apply mt-[7px] block min-h-[57px] w-full rounded-[14px] border border-(--input) px-[14px] text-[17px]/[25px] font-medium placeholder:text-(--muted) focus:outline-2 focus:outline-offset-1 focus:outline-(--brand); }
+}

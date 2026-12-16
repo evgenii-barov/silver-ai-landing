@@ -1,0 +1,9 @@
+node_modules/
+dist/
+pen/
+.test-browser/
+*.log
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
