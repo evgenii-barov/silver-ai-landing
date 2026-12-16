@@ -15,6 +15,15 @@
   to { transform: scale(1); }
 }
 
+@keyframes unveil {
+  to { transform: translateY(100%); }
+}
+
+@keyframes nav-in {
+  from { clip-path: inset(0 0 100%); translate: 0 -0.75rem; }
+  to { clip-path: inset(0 0 0); translate: 0 0; }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
   :root { --ease-out: cubic-bezier(0.2, 0.75, 0.2, 1); }
 
@@ -24,11 +33,48 @@
   .hero h1 > span > span {
     animation: line-in 850ms var(--ease-out) backwards;
   }
+  /* The moving edge is a soft gradient painted behind the actual controls. */
+  [data-opening] .hero-content { position: relative; z-index: 1; }
+  [data-opening] .hero::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: -25% 0 0;
+    z-index: 0;
+    background: linear-gradient(transparent, #123384 20%, #10295f);
+  }
+  [data-opening] .site-header .wrap > div:first-child {
+    animation: nav-in 620ms var(--ease-out) 70ms backwards;
+  }
+  [data-opening] .site-header nav { animation: nav-in 660ms var(--ease-out) 160ms backwards; }
+  [data-opening] .site-header .wrap > div:last-child {
+    animation: nav-in 660ms var(--ease-out) 240ms backwards;
+  }
+  [data-opening] .audience-switch { animation: rise 700ms var(--ease-out) 120ms backwards; }
+  [data-opening] .hero h1 > span, [data-opening] .hero-intro {
+    transition: color 95ms ease var(--crossing);
+  }
+  [data-opening="enter"] .hero h1 > span, [data-opening="enter"] .hero-intro {
+    color: white;
+    transition: none;
+  }
   .hero h1 > span:nth-child(2) > span { animation-delay: 80ms; }
   .hero h1 > span:nth-child(3) > span { animation-delay: 160ms; }
-  .hero-intro { animation: rise 750ms var(--ease-out) 220ms backwards; }
-  .hero .cta { animation: rise 750ms var(--ease-out) 300ms backwards; }
-  .hero-visual img { animation: close-up 1.4s var(--ease-out); }
+  [data-opening] .hero-intro { animation: rise 750ms var(--ease-out) 220ms backwards; }
+  [data-opening] .hero .cta { animation: rise 750ms var(--ease-out) 300ms backwards; }
+
+  [data-opening] .hero h1 > span:first-child { --crossing: 295ms; }
+  [data-opening] .hero h1 > span:nth-child(2) { --crossing: 345ms; }
+  [data-opening] .hero h1 > span:nth-child(3) { --crossing: 390ms; }
+  [data-opening] .hero-intro { --crossing: 445ms; }
+  @media (min-width: 60rem) {
+    [data-opening] .hero h1 > span:first-child { --crossing: 355ms; }
+    [data-opening] .hero h1 > span:nth-child(2) { --crossing: 410ms; }
+    [data-opening] .hero h1 > span:nth-child(3) { --crossing: 470ms; }
+    [data-opening] .hero-intro { --crossing: 555ms; }
+  }
+  [data-opening="reveal"] .hero::after { animation: unveil 1s ease-in-out both; }
+  [data-opening="reveal"] .hero-visual img { animation: close-up 1s var(--ease-out); }
 
   [data-reveal].waiting { opacity: 0; }
   [data-reveal].entered {

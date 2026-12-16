@@ -1,6 +1,7 @@
 import conversation from "../assets/people/conversation.webp";
 import conversationSmall from "../assets/people/conversation-720.webp";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { playOpening } from "../opening";
 import devices from "../assets/upscaled/devices.webp";
 import { ApplyLink, Logo, type StoryProps } from "./Common";
 
@@ -126,6 +127,11 @@ export function Header() {
 }
 
 export function Intro({ forSelf, onChoose }: IntroProps) {
+  const photo = useRef<HTMLImageElement>(null);
+  useLayoutEffect(() => {
+    if (photo.current) return playOpening(photo.current);
+  }, []);
+
   return (
     <>
       <section id="hero" className="hero">
@@ -152,6 +158,7 @@ export function Intro({ forSelf, onChoose }: IntroProps) {
         </div>
         <figure className="hero-visual">
           <img
+            ref={photo}
             src={devices}
             width="1857"
             height="847"
