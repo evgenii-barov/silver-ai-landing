@@ -2,6 +2,8 @@ node_modules/
 dist/
 pen/
 .test-browser/
+.wrangler/
+.dev.vars*
 *.log
 .env*
 !.env.example

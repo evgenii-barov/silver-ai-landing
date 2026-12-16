@@ -48,7 +48,7 @@ function ContactForm() {
         headers: { Accept: "application/json" },
         signal: AbortSignal.timeout(15000),
       });
-      if (!response.ok) throw new Error("Request failed");
+      if (!response.ok || (await response.json()).ok !== true) throw new Error("Request failed");
       form.reset();
       setStatus("success");
     } catch {

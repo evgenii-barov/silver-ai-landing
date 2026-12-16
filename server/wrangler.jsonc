@@ -1,0 +1,12 @@
+{
+  "name": "silver-ai-applications",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "SITE_ORIGIN": "https://evgenii-barov.github.io" },
+  "ratelimits": [
+    { "name": "APPLICATIONS", "namespace_id": "8371426", "simple": { "limit": 6, "period": 60 } }
+  ]
+}
