@@ -5,6 +5,7 @@ import { Conversation, Header, Intro } from "./components/Intro";
 import { Audience, Care, Moments } from "./components/Care";
 import { Testing } from "./components/Testing";
 import { Application, Footer } from "./components/Application";
+import { PageScroll } from "./components/PageScroll";
 
 function isPersonalLink() {
   return new URLSearchParams(location.search).get("for") === "self";
@@ -41,6 +42,7 @@ export function App() {
         <Application forSelf={forSelf} />
       </main>
       <Footer />
+      <PageScroll />
     </>
   );
 }

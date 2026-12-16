@@ -26,6 +26,7 @@
   }
   html {
     scroll-padding-top: calc(var(--header-height) + 1px);
+    scrollbar-color: #606060 transparent;
     font-size: clamp(100%, 55% + 0.5vw, 187.5%);
   }
   body {
@@ -42,6 +43,46 @@
 }
 
 @layer components {
+  .page-scrollbar { display: none; }
+  @media (pointer: fine) and (forced-colors: none) {
+    /* A native scrollbar can reserve an opaque gutter on Windows. Overlay the page instead. */
+    html:has(.page-scrollbar) { scrollbar-width: none; }
+    html:has(.page-scrollbar)::-webkit-scrollbar { display: none; }
+    .page-scrollbar:not([hidden]) {
+      --handle: rgb(68 68 68 / 78%);
+      display: block;
+      appearance: none;
+      writing-mode: vertical-lr;
+      direction: ltr;
+      position: fixed;
+      z-index: 30;
+      inset: 0 0 0 auto;
+      width: 16px;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .page-scrollbar:is(:hover, :active) { --handle: #242424; }
+    .page-scrollbar::-webkit-slider-thumb {
+      appearance: none;
+      width: 8px;
+      height: var(--thumb);
+      border-radius: 8px;
+      background: var(--handle);
+      box-shadow: 0 0 0 1px #ffffff80;
+    }
+    .page-scrollbar::-moz-range-track { background: transparent; }
+    .page-scrollbar::-moz-range-thumb {
+      width: 8px;
+      height: var(--thumb);
+      border: none;
+      border-radius: 8px;
+      background: var(--handle);
+      box-shadow: 0 0 0 1px #ffffff80;
+    }
+  }
   .site-header {
     position: sticky;
     top: 0;
