@@ -13,6 +13,7 @@ const env = {
 async function submit(t, replies, { origin = env.SITE_ORIGIN, contact = "test@example.com", config = env } = {}) {
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(options.redirect, "manual");
     const body = JSON.parse(options.body);
     calls.push([url.split("/").pop(), body.chat_id]);
     const response = replies.shift();

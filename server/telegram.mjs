@@ -25,11 +25,12 @@ export function applicationText(form) {
 async function telegram(token, method, payload, signal) {
   const response = await fetch("https://api.telegram.org/bot" + token + "/" + method, {
     method: "POST",
-    redirect: "error",
+    redirect: "manual",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
     signal,
   });
+  if (response.status >= 300 && response.status < 400) throw new Error("Unexpected redirect");
   return response.json();
 }
 
