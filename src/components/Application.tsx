@@ -55,21 +55,22 @@ function ContactForm() {
   }
   return (
     <form
+      data-reveal="rise"
       onSubmit={submit}
       method="post"
       onChange={() => setStatus("idle")}
       aria-labelledby="form-title"
-      className="rounded-3xl bg-white p-4 shadow-(--panel-shadow) lg:rounded-[32px] lg:px-10 lg:pt-9 lg:pb-[29px]"
+      className="rounded-3xl bg-white p-4 shadow-(--panel-shadow) lg:rounded-[2rem] lg:p-[3vw]"
     >
       <h3 id="form-title" className="subhead">
         Ваши контакты
       </h3>
-      <p className="mt-[7px] max-w-[283px] text-[17px]/[25px] text-(--body)">
+      <p className="mt-[0.4375rem] text-[1.0625rem]/[1.5625rem] text-(--body)">
         Достаточно телефона или электронной почты.
       </p>
       <fieldset
         disabled={status === "pending"}
-        className="mt-2.5 grid max-w-[438px] gap-2 text-[15px]/[22px] font-bold lg:mt-[15px] lg:gap-[15px]"
+        className="mt-2.5 grid gap-2 text-[0.9375rem]/[1.375rem] font-bold lg:mt-[0.9375rem] lg:gap-[0.9375rem]"
       >
         <label>
           Ваше имя
@@ -98,7 +99,7 @@ function ContactForm() {
         </label>
         <button
           type="submit"
-          className="cta mt-0.5 cursor-pointer disabled:cursor-wait disabled:opacity-70 lg:w-[340px] lg:max-w-full"
+          className="cta mt-0.5 cursor-pointer disabled:cursor-wait disabled:opacity-70 lg:w-3/4"
         >
           Отправить
         </button>
@@ -113,14 +114,21 @@ function ContactForm() {
 export function Application() {
   return (
     <section id="apply" className="bg-(--mist)">
-      <div className="wrap grid items-start gap-6 pt-11 pb-[30px] md:grid-cols-[1fr_47.33%] md:gap-[3%] lg:py-[81px]">
-        <div className="lg:pt-[49px]">
-          <p className="eyebrow tracking-widest">Заявка на тестирование</p>
-          <h2 className="headline mt-[11px] lg:mt-5">Начните с разговора</h2>
-          <p className="lead mt-3 max-w-[530px] text-[19px]/[27px] lg:mt-[9px] lg:text-2xl/[33px]">
+      <div className="wrap block-pad grid items-center gap-6 md:grid-cols-2 md:gap-[6%]">
+        <div>
+          <p data-reveal="rise" className="eyebrow tracking-widest">
+            Заявка на тестирование
+          </p>
+          <h2 data-reveal="title" className="headline mt-[0.6875rem] lg:mt-5">
+            Начните с разговора
+          </h2>
+          <p data-reveal="copy" className="lead mt-3">
             Расскажем, как попробовать голосового помощника.
           </p>
-          <PhotoPlaceholder className="mt-6 aspect-[342/184] max-w-[530px] rounded-2xl md:aspect-[530/234] md:rounded-[18px]" />
+          <PhotoPlaceholder
+            reveal
+            className="mt-6 aspect-[342/184] rounded-2xl md:aspect-[530/234] md:rounded-[1.125rem]"
+          />
         </div>
         <ContactForm />
       </div>
@@ -130,13 +138,13 @@ export function Application() {
 
 export function Footer() {
   return (
-    <footer className="wrap grid min-h-[138px] grid-cols-[auto_1fr] items-center pt-4 md:min-h-[120px] md:grid-cols-[1fr_auto_1fr] md:pt-0">
+    <footer className="wrap grid min-h-34.5 grid-cols-[auto_1fr] items-center pt-4 md:min-h-30 md:grid-cols-[1fr_auto_1fr] md:pt-0">
       <div className="flex">
         <Logo />
       </div>
       <p className="caption text-right md:col-start-3">Общение и забота</p>
       <a
-        className="nav-link col-span-2 w-[120px] justify-self-center md:col-span-1 md:col-start-2 md:row-start-1"
+        className="nav-link col-span-2 w-30 justify-self-center md:col-span-1 md:col-start-2 md:row-start-1"
         href="#top"
       >
         К началу

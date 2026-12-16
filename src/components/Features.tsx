@@ -39,26 +39,28 @@ function Reminder() {
     ["Сколько", "Доза из назначения"],
   ];
   return (
-    <section
-      id="medicine"
-      className="wrap grid gap-7 py-[30px] md:grid-cols-[1.25fr_1fr] md:gap-[6.8%] lg:pt-[45px] lg:pb-[39px]"
-    >
+    <section id="medicine" className="wrap block-pad grid gap-7 md:grid-cols-2 md:gap-[6%]">
       <div>
-        <p className="eyebrow tracking-widest">Приём лекарств</p>
-        <h2 className="headline mt-[18px]">
+        <p data-reveal="rise" className="eyebrow tracking-widest">
+          Приём лекарств
+        </p>
+        <h2 data-reveal="title" className="headline mt-4.5">
           Только по
           <br />
           назначению врача.
         </h2>
       </div>
-      <div className="lg:mt-12 lg:max-w-[484px]">
-        <p className="lead">
+      <div>
+        <p data-reveal="copy" className="lead">
           В напоминании видно, для чего назначено лекарство, когда и сколько его принять. Приём можно
           отметить.
         </p>
-        <div className="mt-5 rounded-[18px] border border-(--line) bg-(--light) px-[17px] py-[15px] text-(--navy) lg:mt-6 lg:rounded-[22px] lg:px-[21px]">
+        <div
+          data-reveal="detail"
+          className="mt-5 rounded-[1.125rem] border border-(--line) bg-(--light) px-[1.0625rem] py-[0.9375rem] text-(--navy) lg:mt-6 lg:rounded-[1.375rem] lg:px-[1.3125rem]"
+        >
           <p className="eyebrow leading-4">Пример напоминания</p>
-          <h3 className="my-1.5 text-xl/[26px] font-bold lg:text-2xl">Приём лекарства</h3>
+          <h3 className="my-1.5 text-xl/[1.625rem] font-bold lg:text-2xl">Приём лекарства</h3>
           <dl>
             {fields.map(([name, value]) => (
               <div
@@ -66,7 +68,7 @@ function Reminder() {
                 className="grid grid-cols-[27%_1fr] border-t border-(--brand)/20 py-1.5 text-sm/5 lg:grid-cols-[24%_1fr]"
               >
                 <dt className="font-bold">{name}</dt>
-                <dd className="lg:text-[15px]">{value}</dd>
+                <dd className="lg:text-[0.9375rem]">{value}</dd>
               </div>
             ))}
           </dl>
@@ -82,15 +84,17 @@ function Reminder() {
 function Location() {
   return (
     <section id="location" className="bg-(--brand) text-white">
-      <div className="wrap grid items-center gap-3 pt-[30px] pb-5 md:grid-cols-[1fr_46.33%] md:gap-[6.083%] lg:py-[38px]">
+      <div className="wrap block-pad grid items-center gap-5 md:grid-cols-2 md:gap-[7%]">
         <div className="md:order-last">
-          <p className="eyebrow tracking-widest text-white">На прогулке &nbsp; / &nbsp; Часы</p>
-          <h2 className="headline mt-3.5 md:mt-6 md:text-[clamp(44px,5vw,72px)] md:leading-[1.06] md:tracking-[-0.05em]">
+          <p data-reveal="rise" className="eyebrow tracking-widest text-white">
+            На прогулке &nbsp; / &nbsp; Часы
+          </p>
+          <h2 data-reveal="title" className="display mt-3.5 md:mt-6">
             Где сейчас
             <br />
             близкий?
           </h2>
-          <p className="lead mt-2 text-white md:mt-1 md:text-[clamp(18px,1.63vw,24px)]">
+          <p data-reveal="copy" className="lead mt-4 text-white lg:mt-7">
             <span className="md:hidden">
               По часам родные могут узнать, где близкий. Если часы окажутся вне зоны дома, может прийти
               уведомление.
@@ -100,18 +104,21 @@ function Location() {
               (дома) приходит оповещение.
             </span>
           </p>
-          <p className="caption mt-2 text-white">Условное изображение часов</p>
+          <p data-reveal="detail" className="caption mt-2 text-white">
+            Условное изображение часов
+          </p>
         </div>
-        <div className="grid items-center justify-items-center gap-4 md:-ml-[8%] md:w-full md:grid-cols-[55%_45%] md:gap-0 xl:-ml-[11.9%]">
+        <div className="grid items-center justify-items-center gap-4 md:grid-cols-[55%_45%] md:gap-0">
           <img
+            data-reveal="media"
             src={watch}
             width="385"
             height="340"
             alt=""
             loading="lazy"
-            className="aspect-[342/176] w-full rounded-[17px] object-cover object-[center_45%] md:aspect-[385/340] md:w-[122.6%] md:max-w-none md:justify-self-start md:rounded-none"
+            className="aspect-[342/176] w-full rounded-[1.0625rem] object-cover object-[center_45%] md:aspect-[385/340] md:w-[122.6%] md:max-w-none md:justify-self-start md:rounded-none"
           />
-          <picture className="z-10 w-[91.23%] md:w-full md:translate-y-[5%]">
+          <picture data-reveal="detail" className="z-10 w-[91.23%] md:w-full md:translate-y-[5%]">
             <source media="(max-width: 767px)" srcSet={zoneSmall} />
             <img
               src={zone}
@@ -130,16 +137,18 @@ function HomeSounds() {
   return (
     <section
       id="sounds"
-      className="wrap grid gap-5 py-[35px] md:grid-cols-[615fr_471fr] md:gap-x-[9.5%] md:pt-[38px] md:pb-8"
+      className="wrap block-pad grid content-center gap-6 md:grid-cols-[1fr_0.95fr] md:grid-rows-[auto_auto] md:gap-x-[7%]"
     >
       <div>
-        <p className="eyebrow tracking-widest">Звуки дома &nbsp; / &nbsp; Камера и колонка</p>
-        <h2 className="headline mt-3.5 md:mt-[17px]">
+        <p data-reveal="rise" className="eyebrow tracking-widest">
+          Звуки дома &nbsp; / &nbsp; Камера и колонка
+        </p>
+        <h2 data-reveal="title" className="headline mt-3.5 md:mt-[1.0625rem]">
           Тревожный
           <br />
           звук дома
         </h2>
-        <p className="lead mt-2.5 lg:mt-[18px]">
+        <p data-reveal="copy" className="lead mt-2.5 lg:mt-4.5">
           <span className="md:hidden">
             Если камера или колонка распознают звук, похожий на падение или крик, близкие могут получить
             уведомление.
@@ -150,21 +159,28 @@ function HomeSounds() {
           </span>
         </p>
       </div>
-      <figure className="md:col-start-2 md:row-span-2 md:row-start-1">
-        <img
-          src={camera}
-          width="471"
-          height="362"
-          alt=""
-          loading="lazy"
-          className="aspect-[342/170] w-full object-cover object-top md:aspect-[471/362]"
-        />
+      <figure data-reveal="media" className="self-center md:col-start-2 md:row-span-2 md:row-start-1">
+        <div className="close-up overflow-clip rounded-3xl">
+          <img
+            src={camera}
+            width="471"
+            height="362"
+            alt=""
+            loading="lazy"
+            className="aspect-[342/170] w-full object-cover object-top md:aspect-[471/362]"
+          />
+        </div>
         <figcaption className="caption mt-1.5">Условное изображение камеры</figcaption>
       </figure>
-      <aside className="grid gap-1 self-start rounded-[14px] border border-(--brand)/20 bg-(--light) px-4 py-3 text-(--navy)">
+      <aside
+        data-reveal="detail"
+        className="grid gap-1 self-start rounded-[0.875rem] border border-(--brand)/20 bg-(--light) px-4 py-3 text-(--navy)"
+      >
         <p className="eyebrow leading-4">Пример уведомления</p>
-        <p className="text-lg/6 font-bold lg:text-xl/[25px]">Дома слышен звук, похожий на падение</p>
-        <p className="text-sm/[19px] lg:text-[15px]/5">
+        <p className="text-lg/6 font-bold lg:text-xl/[1.5625rem]">
+          Дома слышен звук, похожий на падение
+        </p>
+        <p className="text-sm/[1.1875rem] lg:text-[0.9375rem]/5">
           Свяжитесь с близким, чтобы узнать, всё ли в порядке.
         </p>
       </aside>
@@ -175,15 +191,17 @@ function HomeSounds() {
 function Breathing() {
   return (
     <section id="breathing" className="bg-(--night) text-(--silver)">
-      <div className="wrap grid items-center gap-5 py-9 md:grid-cols-[1fr_46.48%] md:gap-[3.33%] md:pr-2 lg:min-h-[390px] lg:py-[52px]">
+      <div className="wrap block-pad grid items-center gap-5 md:grid-cols-2 md:gap-[6%]">
         <div>
-          <p className="eyebrow tracking-widest text-inherit">Ночь &nbsp; / &nbsp; Дыхание</p>
-          <h2 className="display mt-4 text-white lg:mt-[25px]">
+          <p data-reveal="rise" className="eyebrow tracking-widest text-inherit">
+            Ночь &nbsp; / &nbsp; Дыхание
+          </p>
+          <h2 data-reveal="title" className="display mt-4 text-white lg:mt-[1.5625rem]">
             Дыхание
             <br />
             во сне
           </h2>
-          <p className="copy mt-[22px] text-inherit">
+          <p data-reveal="copy" className="copy mt-5.5 text-inherit">
             <span className="md:hidden">
               Silver AI следит за ритмом дыхания ночью. Если он необычно изменится, близкие могут
               получить уведомление.
@@ -193,8 +211,8 @@ function Breathing() {
             </span>
           </p>
         </div>
-        <figure>
-          <div className="mb-4 grid grid-cols-[57%_1fr] text-[13px] lg:text-[15px]">
+        <figure data-reveal="media">
+          <div className="mb-4 grid grid-cols-[57%_1fr] text-[0.8125rem] lg:text-[0.9375rem]">
             <span>Ритм дыхания</span>
             <span className="text-(--lavender)">Изменение ритма</span>
           </div>
@@ -220,24 +238,35 @@ export function Features() {
   return (
     <>
       <section id="features" className="bg-(--neutral)">
-        <div className="relative mx-auto max-w-[1440px] md:grid md:min-h-[min(31.67vw,456px)] md:items-center">
-          <div className="wrap pt-8 pb-3.5 md:py-9 md:pr-[45%] lg:py-12">
-            <p className="eyebrow tracking-widest">Голосовая помощь &nbsp; / &nbsp; Колонка</p>
-            <h2 className="display mt-5 lg:mt-12">«Поговорим?»</h2>
-            <p className="lead mt-[17px] max-w-[495px] lg:mt-[35px]">
+        <div className="relative overflow-clip md:grid md:min-h-[33vw] md:items-center">
+          <div className="wrap pt-8 pb-5 md:py-[5vw] md:pr-[49%]">
+            <p data-reveal="rise" className="eyebrow tracking-widest">
+              Голосовая помощь &nbsp; / &nbsp; Колонка
+            </p>
+            <h2 data-reveal="title" className="display mt-5 lg:mt-12">
+              «Поговорим?»
+            </h2>
+            <p data-reveal="copy" className="lead mt-[1.0625rem] max-w-[38ch] lg:mt-[2.1875rem]">
               Расскажите, как прошёл день. Если нужна помощь, скажите «Помоги мне» — колонка поможет
               связаться с близкими.
             </p>
-            <p className="caption mt-2 lg:mt-14">Условное изображение колонки</p>
+            <p data-reveal="detail" className="caption mt-2 lg:mt-14">
+              Условное изображение колонки
+            </p>
           </div>
-          <img
-            src={speaker}
-            width="690"
-            height="456"
-            className="aspect-[390/200] w-full object-cover object-top md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[47.9167%]"
-            alt=""
-            loading="lazy"
-          />
+          <div
+            data-reveal="media"
+            className="close-up overflow-clip md:absolute md:inset-y-0 md:right-0 md:w-1/2"
+          >
+            <img
+              src={speaker}
+              width="690"
+              height="456"
+              className="aspect-[390/200] w-full object-cover object-top md:h-full"
+              alt=""
+              loading="lazy"
+            />
+          </div>
         </div>
       </section>
       <Reminder />
@@ -251,9 +280,13 @@ export function Features() {
             title="Для общения и помощи"
             intro="Колонка для разговора, часы и камера для связи с близкими."
           />
-          <div className="triptych mt-6 lg:mt-[30px]">
+          <div className="triptych mt-6 lg:mt-7.5">
             {products.map(({ image, label, title, description }) => (
-              <article key={title} className="overflow-hidden rounded-[20px] bg-white">
+              <article
+                data-reveal="rise"
+                key={title}
+                className="overflow-hidden rounded-[1.25rem] bg-white"
+              >
                 <img
                   className="aspect-[342/164] w-full object-cover md:aspect-[380/202]"
                   width="380"
@@ -262,9 +295,11 @@ export function Features() {
                   alt=""
                   loading="lazy"
                 />
-                <div className="p-5">
-                  <p className="eyebrow text-[11px]/4">{label}</p>
-                  <h3 className="my-1.5 text-2xl/[30px] font-bold lg:text-[28px]/[34px]">{title}</h3>
+                <div className="p-5 lg:p-7">
+                  <p className="eyebrow text-[0.6875rem]/4">{label}</p>
+                  <h3 className="my-1.5 text-2xl/[1.875rem] font-bold lg:text-[1.75rem]/[2.125rem]">
+                    {title}
+                  </h3>
                   <p className="text-(--body)">{description}</p>
                 </div>
               </article>

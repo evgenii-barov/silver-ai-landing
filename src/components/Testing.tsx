@@ -40,29 +40,31 @@ const questions = [
 export function Testing() {
   return (
     <>
-      <section
-        id="start"
-        className="wrap grid items-end pt-[47px] pb-8 md:grid-cols-[1fr_auto] md:gap-x-5 lg:pt-[85px] lg:pb-[115px]"
-      >
+      <section id="start" className="wrap block-pad grid items-end md:grid-cols-[1fr_auto] md:gap-x-5">
         <div>
-          <p className="eyebrow tracking-widest">Первый шаг</p>
-          <h2 className="headline mt-3 lg:mt-4">Как проходит знакомство</h2>
+          <p data-reveal="rise" className="eyebrow tracking-widest">
+            Первый шаг
+          </p>
+          <h2 data-reveal="title" className="headline mt-3 lg:mt-4">
+            Как проходит знакомство
+          </h2>
         </div>
-        <ol className="triptych mt-[43px] gap-y-0 md:col-span-2 lg:mt-[74px]">
+        <ol className="triptych mt-[2.6875rem] gap-y-0 md:col-span-2 lg:mt-18.5">
           {steps.map(([title, text], i) => (
             <li
+              data-reveal="rise"
               className="grid grid-cols-[40px_1fr] border-t border-(--line) py-3 md:block lg:pt-6 lg:pb-0"
               key={title}
             >
               <span className="eyebrow pt-2 tracking-widest md:pt-0">0{i + 1}</span>
               <div>
-                <h3 className="subhead md:mt-[19px]">{title}</h3>
-                <p className="copy mt-[3px] max-w-[348px] md:mt-5">{text}</p>
+                <h3 className="subhead md:mt-[1.1875rem]">{title}</h3>
+                <p className="copy mt-[0.1875rem] max-w-[36ch] md:mt-5">{text}</p>
               </div>
             </li>
           ))}
         </ol>
-        <ApplyLink className="mt-[18px] md:col-start-2 md:row-start-1 md:mt-0 md:w-[228px]" />
+        <ApplyLink className="mt-4.5 md:col-start-2 md:row-start-1 md:mt-0 md:w-57" />
       </section>
       <section id="checklist" className="bg-(--navy) text-white">
         <div className="wrap block-pad">
@@ -72,11 +74,13 @@ export function Testing() {
             title="Что проверить во время теста"
             intro="Уточните у команды, что доступно для теста."
           />
-          <ol className="triptych mt-[22px] items-start gap-y-3 text-(--ink) lg:mt-[30px]">
+          <ol className="triptych mt-5.5 items-start gap-y-3 text-(--ink) lg:mt-7.5">
             {checks.map(([title, text], i) => (
-              <li key={title} className="rounded-[18px] bg-white p-5">
-                <span className="eyebrow block text-[13px]">0{i + 1}</span>
-                <h3 className="my-2 text-[21px]/[27px] font-bold lg:text-[25px]/[31px]">{title}</h3>
+              <li data-reveal="rise" key={title} className="rounded-[1.125rem] bg-white p-5 lg:p-7">
+                <span className="eyebrow block text-[0.8125rem]">0{i + 1}</span>
+                <h3 className="my-2 text-[1.3125rem]/[1.6875rem] font-bold lg:text-[1.5625rem]/[1.9375rem]">
+                  {title}
+                </h3>
                 <p className="text-(--body)">{text}</p>
               </li>
             ))}
@@ -86,14 +90,24 @@ export function Testing() {
       <section id="faq" className="bg-(--neutral)">
         <div className="wrap block-pad grid gap-6 md:grid-cols-[39fr_58fr] md:gap-[3%]">
           <div>
-            <p className="eyebrow tracking-widest">Перед тестированием</p>
-            <h2 className="headline mt-3 lg:mt-4">Частые вопросы</h2>
+            <p data-reveal="rise" className="eyebrow tracking-widest">
+              Перед тестированием
+            </p>
+            <h2 data-reveal="title" className="headline mt-3 lg:mt-4">
+              Частые вопросы
+            </h2>
           </div>
           <dl>
             {questions.map(([question, answer]) => (
-              <div key={question} className="border-t border-(--line) py-5 last:pb-0 lg:py-[27px]">
-                <dt className="text-[19px]/[27px] tracking-[-0.01em] lg:text-2xl/[33px]">{question}</dt>
-                <dd className="copy mt-[7px] lg:mt-[9px]">{answer}</dd>
+              <div
+                data-reveal="rise"
+                key={question}
+                className="border-t border-(--line) py-5 last:pb-0 lg:py-[1.6875rem]"
+              >
+                <dt className="text-[1.1875rem]/[1.6875rem] tracking-[-0.01em] lg:text-2xl/[2.0625rem]">
+                  {question}
+                </dt>
+                <dd className="copy mt-[0.4375rem] lg:mt-[0.5625rem]">{answer}</dd>
               </div>
             ))}
           </dl>

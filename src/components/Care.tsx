@@ -28,7 +28,7 @@ function Signals() {
         title="Как понять сигнал"
         intro="Сигнал — повод узнать, как дела у близкого."
       />
-      <div className="my-[22px] lg:my-[30px]">
+      <div className="my-[1.375rem] lg:my-[1.875rem]">
         <div className={`${row} eyebrow hidden pb-4 md:grid`}>
           <p>Сигнал</p>
           <p>Что это значит</p>
@@ -36,10 +36,11 @@ function Signals() {
         </div>
         {signals.map(({ name, meaning, action, short }) => (
           <article
+            data-reveal="rise"
             key={name}
-            className={`${row} border-t border-(--line) py-4 last:pb-0 lg:text-[17px]/[25px]`}
+            className={`${row} border-t border-(--line) py-4 last:pb-0 lg:text-[1.0625rem]/[1.5625rem]`}
           >
-            <h3 className="text-[22px]/[29px] font-bold lg:text-[23px]">{name}</h3>
+            <h3 className="text-[1.375rem]/[1.8125rem] font-bold lg:text-[1.4375rem]">{name}</h3>
             <p className="text-(--body)">{meaning}</p>
             <p className="font-bold">
               {short ? (
@@ -54,7 +55,7 @@ function Signals() {
           </article>
         ))}
       </div>
-      <p className="text-[15px]/[22px] text-(--body)">
+      <p className="text-[0.9375rem]/[1.375rem] text-(--body)">
         При экстренной ситуации обращайтесь в экстренные службы напрямую.
       </p>
     </section>
@@ -65,16 +66,21 @@ export function Care() {
   return (
     <>
       <section id="help" className="bg-(--light)">
-        <div className="wrap pt-[43px] pb-6 lg:pt-[53px] lg:pb-14">
+        <div className="wrap block-pad pt-0">
           <Heading
             label="Сценарий заботы"
             title="Когда близкому нужна помощь"
             intro="Просьба и сигнал — разные ситуации. В обеих важно связаться с человеком."
           />
-          <div className="mt-5 grid gap-4 md:grid-cols-2 lg:gap-6">
-            <article className="rounded-[18px] border border-(--line) bg-white px-5 py-[18px] lg:rounded-3xl lg:px-7 lg:py-[23px]">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:gap-[2vw]">
+            <article
+              data-reveal="rise"
+              className="rounded-[1.125rem] border border-(--line) bg-white px-5 py-4.5 lg:rounded-3xl lg:px-7 lg:py-[1.4375rem]"
+            >
               <p className="eyebrow font-medium">01 &nbsp;/&nbsp; Голосовая просьба</p>
-              <h3 className="my-2 text-[26px]/[33px] font-bold lg:text-[32px]/[39px]">«Помоги мне»</h3>
+              <h3 className="my-2 text-[1.625rem]/[2.0625rem] font-bold lg:text-[2rem]/[2.4375rem]">
+                «Помоги мне»
+              </h3>
               <p className="copy font-normal">
                 Близкий произносит просьбу вслух. Колонка отвечает голосом.
               </p>
@@ -82,9 +88,12 @@ export function Care() {
                 Поможет связаться с родными.
               </p>
             </article>
-            <article className="flex flex-col rounded-[18px] bg-(--navy) px-5 py-[18px] text-white lg:rounded-3xl lg:px-7 lg:py-[23px]">
+            <article
+              data-reveal="rise"
+              className="flex flex-col rounded-[1.125rem] bg-(--navy) px-5 py-4.5 text-white lg:rounded-3xl lg:px-7 lg:py-[1.4375rem]"
+            >
               <p className="eyebrow font-medium text-(--silver)">02 &nbsp;/&nbsp; Тревожный звук</p>
-              <h3 className="my-2 text-[26px]/[33px] font-bold lg:text-[32px]/[39px]">
+              <h3 className="my-2 text-[1.625rem]/[2.0625rem] font-bold lg:text-[2rem]/[2.4375rem]">
                 Слышен резкий звук
               </h3>
               <p className="copy grow font-normal text-(--silver)">
@@ -95,7 +104,7 @@ export function Care() {
               </p>
             </article>
           </div>
-          <p className="mt-3.5 text-[15px]/5 font-normal text-(--body) lg:mt-[22px] lg:text-base/[22px]">
+          <p className="mt-3.5 text-[0.9375rem]/5 font-normal text-(--body) lg:mt-5.5 lg:text-base/[1.375rem]">
             Уведомление не подтверждает падение и не заменяет экстренную помощь.
           </p>
         </div>
@@ -119,28 +128,30 @@ const moments = [
 export function Audience() {
   return (
     <>
-      <section
-        id="audience"
-        className="relative isolate mx-auto max-w-[1440px] md:grid md:min-h-[min(46.11vw,664px)] md:items-center"
-      >
-        <div className="wrap md:py-12 md:pl-[43.61%]">
-          <div className="pt-[30px] max-md:min-h-[min(91vw,390px)] md:pt-0">
-            <p className="eyebrow tracking-widest">Для кого</p>
-            <h2 className="headline mt-3.5 lg:mt-6">
+      <section id="audience" className="relative isolate md:grid md:min-h-[42vw] md:items-center">
+        <div className="wrap md:py-[5vw] md:pl-[49%]">
+          <div className="pt-7.5 max-md:min-h-[min(91vw,24.375rem)] md:pt-0">
+            <p data-reveal="rise" className="eyebrow tracking-widest">
+              Для кого
+            </p>
+            <h2 data-reveal="title" className="headline mt-3.5 lg:mt-6">
               Ближе
               <br />
               друг к другу
             </h2>
-            <PhotoPlaceholder className="absolute inset-x-0 top-0 -z-10 h-[min(91vw,390px)] items-end pb-16 md:h-full md:w-[45.4167%] md:items-center md:pb-0" />
+            <PhotoPlaceholder
+              reveal
+              className="absolute inset-x-0 top-0 -z-10 h-[min(91vw,24.375rem)] items-end pb-16 md:h-full md:w-[48%] md:items-center md:pb-0"
+            />
           </div>
           <div className="mt-9 divide-y divide-(--line) border-t border-(--line) pb-14 md:pb-0 lg:mt-16">
-            <article className="pt-4 pb-8 lg:pt-5 lg:pb-10">
+            <article data-reveal="rise" className="pt-4 pb-8 lg:pt-5 lg:pb-10">
               <h3 className="subhead">Людям старшего возраста</h3>
               <p className="copy mt-2 lg:mt-4">
                 Жить в своём ритме. Вспоминать, разговаривать и просить о помощи голосом.
               </p>
             </article>
-            <article className="pt-4 lg:pt-5">
+            <article data-reveal="rise" className="pt-4 lg:pt-5">
               <h3 className="subhead">Родным и опекунам</h3>
               <p className="copy mt-2 lg:mt-4">
                 Быть на связи и понимать, когда лучше позвонить или предложить помощь.
@@ -150,7 +161,7 @@ export function Audience() {
         </div>
       </section>
       <section id="agreement" className="bg-(--light)">
-        <div className="wrap block-pad grid gap-[22px] md:grid-cols-[49fr_61fr] md:gap-[8.33%]">
+        <div className="wrap block-pad grid gap-5.5 md:grid-cols-[49fr_61fr] md:gap-[8.33%]">
           <div>
             <Heading
               label="Перед тестированием"
@@ -160,9 +171,11 @@ export function Audience() {
           </div>
           <div className="grid gap-4">
             {prompts.map(([title, text]) => (
-              <article className="border-t border-(--line) pt-3" key={title}>
-                <h3 className="text-[21px]/[27px] font-bold lg:text-2xl/[30px]">{title}</h3>
-                <p className="mt-1 text-[17px]/[25px] text-(--body)">{text}</p>
+              <article data-reveal="rise" className="border-t border-(--line) pt-3" key={title}>
+                <h3 className="text-[1.3125rem]/[1.6875rem] font-bold lg:text-2xl/[1.875rem]">
+                  {title}
+                </h3>
+                <p className="mt-1 text-[1.0625rem]/[1.5625rem] text-(--body)">{text}</p>
               </article>
             ))}
           </div>
@@ -178,15 +191,15 @@ export function Audience() {
           />
           <div className="triptych mt-7 gap-y-6 lg:mt-10">
             {moments.map(([label, title, text], i) => (
-              <article key={label}>
-                <PhotoPlaceholder className="mb-[18px] aspect-[342/204] rounded-2xl md:aspect-[380/230] md:rounded-[18px]" />
+              <article data-reveal="rise" key={label}>
+                <PhotoPlaceholder className="mb-4.5 aspect-[342/204] rounded-2xl md:aspect-[380/230] md:rounded-[1.125rem]" />
                 <p className="eyebrow text-white">
                   0{i + 1} &nbsp; / &nbsp; {label}
                 </p>
-                <h3 className="mt-[7px] mb-[3px] text-2xl/[30px] font-bold lg:text-[27px]/[34px]">
+                <h3 className="mt-[0.4375rem] mb-[0.1875rem] text-2xl/[1.875rem] font-bold lg:text-[1.6875rem]/[2.125rem]">
                   {title}
                 </h3>
-                <p className="lg:text-[17px]/[25px]">{text}</p>
+                <p className="lg:text-[1.0625rem]/[1.5625rem]">{text}</p>
               </article>
             ))}
           </div>

@@ -1,0 +1,67 @@
+@keyframes rise {
+  from { opacity: 0; transform: translateY(1.6rem); }
+}
+
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(105%); }
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: scale(0.975); }
+}
+
+@keyframes close-up {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root { --ease-out: cubic-bezier(0.2, 0.75, 0.2, 1); }
+
+  .cta, .nav-link {
+    transition: background-color 250ms, color 250ms, translate 350ms var(--ease-out);
+  }
+  .hero h1 > span > span {
+    animation: line-in 850ms var(--ease-out) backwards;
+  }
+  .hero h1 > span:nth-child(2) > span { animation-delay: 80ms; }
+  .hero h1 > span:nth-child(3) > span { animation-delay: 160ms; }
+  .hero-intro { animation: rise 750ms var(--ease-out) 220ms backwards; }
+  .hero .cta { animation: rise 750ms var(--ease-out) 300ms backwards; }
+  .hero-visual img { animation: close-up 1.4s var(--ease-out); }
+
+  [data-reveal].waiting { opacity: 0; }
+  [data-reveal].entered {
+    animation: rise 780ms var(--ease-out) backwards;
+  }
+  [data-reveal="title"].entered {
+    animation-duration: 900ms;
+    animation-delay: 65ms;
+  }
+  [data-reveal="copy"].entered { animation-delay: 120ms; }
+  [data-reveal="media"].entered { animation: settle 1s var(--ease-out) backwards; }
+  [data-reveal="detail"].entered { animation-delay: 180ms; }
+  @media (min-width: 48rem) {
+    .triptych > .entered:nth-child(2) { animation-delay: 95ms; }
+    .triptych > .entered:nth-child(3) { animation-delay: 190ms; }
+  }
+
+  /* Do not hide a control when tabbing into a block mid-animation. */
+  .hero .cta:focus-visible, [data-reveal]:focus-within {
+    opacity: 1;
+    animation-delay: -1s;
+  }
+  .hero .cta::after { transition: translate 350ms var(--ease-out); }
+  @media (hover: hover) {
+    .cta:hover { translate: 0 -2px; }
+    .hero .cta:hover::after { translate: 0 0.2em; }
+  }
+
+  @supports (animation-timeline: view()) {
+    .close-up img {
+      animation: close-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}

@@ -1,8 +1,15 @@
 import logo from "../assets/logo.svg";
 
-export function PhotoPlaceholder({ className = "" }: { className?: string }) {
+export function PhotoPlaceholder({
+  className = "",
+  reveal = false,
+}: {
+  className?: string;
+  reveal?: boolean;
+}) {
   return (
     <div
+      data-reveal={reveal ? "media" : undefined}
       aria-hidden="true"
       className={`grid place-items-center bg-linear-to-br from-white/75 via-(--mist) to-(--silver) text-[#8195b7] ${className}`}
     >
@@ -26,7 +33,13 @@ export function PhotoPlaceholder({ className = "" }: { className?: string }) {
 export function Logo() {
   return (
     <a className="shrink-0" href="#top">
-      <img src={logo} width="128" height="30" className="max-[370px]:w-[104px]" alt="Silver AI" />
+      <img
+        src={logo}
+        width="128"
+        height="30"
+        className="w-24 min-[360px]:w-28 sm:w-32 md:w-36"
+        alt="Silver AI"
+      />
     </a>
   );
 }
@@ -48,14 +61,17 @@ interface HeadingProps {
 
 export function Heading({ label, title, intro, dark }: HeadingProps) {
   return (
-    <div className="grid max-w-[790px] gap-2">
-      <p className={`eyebrow ${dark ? "text-white" : ""}`}>{label}</p>
-      <h2 className="text-[clamp(28px,7.9vw,34px)]/[1.21] font-bold md:text-[clamp(36px,3.35vw,49px)]/[1.15]">
+    <div className="grid justify-items-start gap-3">
+      <p data-reveal="rise" className={`eyebrow ${dark ? "text-white" : ""}`}>
+        {label}
+      </p>
+      <h2 data-reveal="title" className="headline text-balance">
         {title}
       </h2>
       {intro && (
         <p
-          className={`max-w-[680px] text-[17px]/[25px] lg:text-xl/[29px] ${dark ? "" : "text-(--body)"}`}
+          data-reveal="copy"
+          className={`max-w-[58ch] text-[1.0625rem]/[1.45] lg:text-xl/[1.45] ${dark ? "" : "text-(--body)"}`}
         >
           {intro}
         </p>
