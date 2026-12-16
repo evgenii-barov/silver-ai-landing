@@ -90,7 +90,7 @@ export function Care({ forSelf }: StoryProps) {
             intro={
               forSelf
                 ? "Вы можете позвать родных голосом. А на резкий звук дома Silver AI может отреагировать сам."
-                : "Близкий может попросить о помощи сам. А если дома раздастся резкий звук, Silver AI может предупредить вас."
+                : "Просьба и сигнал — разные ситуации. В обеих важно связаться с человеком."
             }
           />
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:gap-[2vw]">
@@ -110,7 +110,7 @@ export function Care({ forSelf }: StoryProps) {
               <p className="mt-1.5 border-t border-(--line) pt-3 text-(--brand) lg:text-lg/6">
                 {forSelf
                   ? "Колонка поможет вам связаться с родными."
-                  : "Колонка поможет близкому связаться с вами."}
+                  : "Поможет связаться с родными."}
               </p>
             </article>
             <article
@@ -127,7 +127,7 @@ export function Care({ forSelf }: StoryProps) {
               <p className="mt-1.5 border-t border-white/30 pt-3 lg:text-lg/6">
                 {forSelf
                   ? "Родные могут получить уведомление и позвонить вам."
-                  : "Если придёт уведомление, позвоните близкому и спросите, всё ли в порядке."}
+                  : "Близкие могут получить уведомление. Первый шаг — связаться с человеком."}
               </p>
             </article>
           </div>
@@ -265,7 +265,7 @@ export function Moments({ forSelf }: StoryProps) {
           intro={
             forSelf
               ? "Выберите любую фразу или начните по-своему."
-              : "Вот как ваш близкий может начать разговор."
+              : "Вот как может начаться разговор."
           }
         />
         <div className="triptych mt-7 gap-y-6 lg:mt-10">

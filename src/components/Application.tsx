@@ -122,12 +122,12 @@ export function Application({ forSelf }: StoryProps) {
             Заявка на тестирование
           </p>
           <h2 data-reveal="title" className="headline mt-[0.6875rem] lg:mt-5">
-            {forSelf ? "Попробуйте сами" : "Попробуйте вместе"}
+            {forSelf ? "Попробуйте сами" : "Начните с разговора"}
           </h2>
           <p data-reveal="copy" className="lead mt-3">
             {forSelf
               ? "Расскажем, как начать разговор с голосовым помощником."
-              : "Расскажем, как познакомить близкого с Silver AI и что попробовать вместе."}
+              : "Расскажем, как попробовать голосового помощника."}
           </p>
           <img
             data-reveal="media"
