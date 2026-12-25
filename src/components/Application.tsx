@@ -1,5 +1,4 @@
-import together from "../assets/people/together.webp";
-import togetherSmall from "../assets/people/together-720.webp";
+import { peoplePhoto, showPeople } from "../people";
 import { type SubmitEvent, useState } from "react";
 import { Logo, type StoryProps } from "./Common";
 
@@ -134,18 +133,19 @@ export function Application({ forSelf }: StoryProps) {
                 : "Расскажем, как попробовать голосового помощника."}
             </p>
           </div>
-          <img
-            data-reveal="media"
-            src={together}
-            srcSet={`${togetherSmall} 720w, ${together} 1881w`}
-            sizes="(min-width: 768px) 43vw, 91vw"
-            width="1881"
-            height="836"
-            loading="lazy"
-            decoding="async"
-            alt="Мама и взрослый сын вместе пробуют голосового помощника"
-            className="w-full object-cover max-md:order-last md:mt-6 aspect-[342/184] rounded-2xl md:aspect-[530/234] md:rounded-[1.125rem]"
-          />
+          {showPeople && (
+            <img
+              data-reveal="media"
+              {...peoplePhoto("together", 1881)}
+              sizes="(min-width: 768px) 43vw, 91vw"
+              width="1881"
+              height="836"
+              loading="lazy"
+              decoding="async"
+              alt="Мама и взрослый сын вместе пробуют голосового помощника"
+              className="w-full object-cover max-md:order-last md:mt-6 aspect-[342/184] rounded-2xl md:aspect-[530/234] md:rounded-[1.125rem]"
+            />
+          )}
         </div>
         <ContactForm />
       </div>

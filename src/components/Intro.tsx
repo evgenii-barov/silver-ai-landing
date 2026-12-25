@@ -1,7 +1,6 @@
-import conversation from "../assets/people/conversation.webp";
-import conversationSmall from "../assets/people/conversation-720.webp";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { playOpening } from "../opening";
+import { peoplePhoto, showPeople } from "../people";
 import devices from "../assets/upscaled/devices.webp";
 import { ApplyLink, Logo, type StoryProps } from "./Common";
 
@@ -290,6 +289,22 @@ export function Intro({ forSelf, onChoose }: IntroProps) {
 }
 
 export function Conversation({ forSelf }: StoryProps) {
+  const example = (
+    <blockquote
+      data-reveal="detail"
+      className={
+        showPeople ? "mt-4 rounded-[0.875rem] bg-white px-4 pt-2.5 pb-4 lg:mt-6 lg:p-6" : "voice-example"
+      }
+    >
+      <p className="eyebrow leading-6">Пример разговора</p>
+      <p className={showPeople ? "mt-0.5 text-[1.0625rem]/6 font-bold" : "voice-question"}>
+        {forSelf ? "«Я впервые увидела море в Сочи»." : "«Давай вспомним тот день»."}
+      </p>
+      <p className={showPeople ? "mt-1 text-(--body)" : "voice-answer"}>
+        {forSelf ? "Silver AI: «А с кем вы тогда поехали?»" : "Silver AI: «С чего всё началось?»"}
+      </p>
+    </blockquote>
+  );
   return (
     <section id="conversation" className="bg-(--light)">
       <div
@@ -309,33 +324,25 @@ export function Conversation({ forSelf }: StoryProps) {
               ? "Расскажите, как прошёл день, или вспомните любимую поездку. Колонка ответит и задаст вопрос."
               : "Вспомнить счастливый день. Подпеть любимой песне. Или поговорить о том, что сейчас волнует."}
           </p>
-          <blockquote
-            data-reveal="detail"
-            className="mt-4 rounded-[0.875rem] bg-white px-4 pt-2.5 pb-4 lg:mt-6 lg:p-6"
-          >
-            <p className="eyebrow leading-6">Пример разговора</p>
-            <p className="mt-0.5 text-[1.0625rem]/6 font-bold">
-              {forSelf ? "«Я впервые увидела море в Сочи»." : "«Давай вспомним тот день»."}
-            </p>
-            <p className="mt-1 text-(--body)">
-              {forSelf ? "Silver AI: «А с кем вы тогда поехали?»" : "Silver AI: «С чего всё началось?»"}
-            </p>
-          </blockquote>
+          {showPeople && example}
         </div>
-        <figure data-reveal="media" className="md:order-first">
-          <img
-            src={conversation}
-            srcSet={`${conversationSmall} 720w, ${conversation} 1536w`}
-            sizes="(min-width: 768px) 46vw, 91vw"
-            width="1536"
-            height="1024"
-            loading="lazy"
-            decoding="async"
-            alt="Женщина за утренним кофе увлечённо беседует с колонкой Silver AI"
-            className="w-full object-cover object-[60%_center] aspect-[342/257] rounded-[1.125rem] md:aspect-[653/433] md:rounded-3xl"
-          />
-          <figcaption className="caption mt-3">Иллюстрация сценария общения</figcaption>
-        </figure>
+        {showPeople ? (
+          <figure data-reveal="media" className="md:order-first">
+            <img
+              {...peoplePhoto("conversation", 1536)}
+              sizes="(min-width: 768px) 46vw, 91vw"
+              width="1536"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+              alt="Женщина за утренним кофе увлечённо беседует с колонкой Silver AI"
+              className="w-full object-cover object-[60%_center] aspect-[342/257] rounded-[1.125rem] md:aspect-[653/433] md:rounded-3xl"
+            />
+            <figcaption className="caption mt-3">Иллюстрация сценария общения</figcaption>
+          </figure>
+        ) : (
+          example
+        )}
       </div>
     </section>
   );

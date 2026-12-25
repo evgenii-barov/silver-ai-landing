@@ -1,11 +1,4 @@
-import family from "../assets/people/family.webp";
-import familySmall from "../assets/people/family-720.webp";
-import memories from "../assets/people/memories.webp";
-import memoriesSmall from "../assets/people/memories-720.webp";
-import music from "../assets/people/music.webp";
-import musicSmall from "../assets/people/music-720.webp";
-import support from "../assets/people/support.webp";
-import supportSmall from "../assets/people/support-720.webp";
+import { peoplePhoto, showPeople } from "../people";
 import { Heading, type StoryProps } from "./Common";
 
 const signals = [
@@ -108,9 +101,7 @@ export function Care({ forSelf }: StoryProps) {
                   : "Близкий произносит просьбу вслух. Колонка отвечает голосом."}
               </p>
               <p className="mt-1.5 border-t border-(--line) pt-3 text-(--brand) lg:text-lg/6">
-                {forSelf
-                  ? "Колонка поможет вам связаться с родными."
-                  : "Поможет связаться с родными."}
+                {forSelf ? "Колонка поможет вам связаться с родными." : "Поможет связаться с родными."}
               </p>
             </article>
             <article
@@ -156,34 +147,57 @@ const moments = [
     label: "Воспоминания",
     title: "Вспомнить",
     text: "«Давай поговорим о моём первом путешествии»",
-    image: memories,
-    small: memoriesSmall,
+    image: "memories",
+    icon: (
+      <>
+        <rect x="4" y="6" width="32" height="28" rx="5" />
+        <circle cx="26" cy="14" r="3" />
+        <path d="m4 27 9-9 10 10 6-6 7 7" />
+      </>
+    ),
     alt: "Женщина рассматривает старую фотографию с морского побережья",
   },
   {
     label: "Музыка",
     title: "Подпеть",
     text: "«Эту песню мы пели с друзьями. Давай вспомним её»",
-    image: music,
-    small: musicSmall,
+    image: "music",
+    icon: (
+      <>
+        <path d="M14 30V10l19-5v21M14 16l19-5" />
+        <ellipse cx="9" cy="31" rx="5" ry="4" />
+        <ellipse cx="28" cy="27" rx="5" ry="4" />
+      </>
+    ),
     alt: "Пожилая пара танцует и подпевает любимой песне",
   },
   {
     label: "Поддержка",
     title: "Обсудить",
     text: "«Волнуюсь перед звонком. Помоги собраться с мыслями»",
-    image: support,
-    small: supportSmall,
+    image: "support",
+    icon: (
+      <path d="M20 32c9 0 16-6 16-14S29 4 20 4 4 10 4 18c0 4 2 7 5 10l-2 8 10-4h3Zm0-7-6-6c-4-5 2-10 6-5 4-5 10 0 6 5Z" />
+    ),
     alt: "Женщина с улыбкой слушает собеседника по телефону у окна",
   },
-];
+] as const;
 
 export function Audience({ forSelf }: StoryProps) {
   return (
     <>
-      <section id="audience" className="relative isolate md:grid md:min-h-[42vw] md:items-center">
-        <div className="wrap md:py-[5vw] md:pl-[49%]">
-          <div className="pt-7.5 max-md:min-h-[min(91vw,24.375rem)] md:pt-0">
+      <section
+        id="audience"
+        className={showPeople ? "relative isolate md:grid md:min-h-[42vw] md:items-center" : ""}
+      >
+        <div
+          className={
+            showPeople
+              ? "wrap md:py-[5vw] md:pl-[49%]"
+              : "wrap block-pad grid gap-6 md:grid-cols-[49fr_61fr] md:gap-[8.33%]"
+          }
+        >
+          <div className={showPeople ? "pt-7.5 max-md:min-h-[min(91vw,24.375rem)] md:pt-0" : ""}>
             <p data-reveal="rise" className="eyebrow tracking-widest">
               Для кого
             </p>
@@ -192,24 +206,27 @@ export function Audience({ forSelf }: StoryProps) {
               <br />
               друг к другу
             </h2>
-            <div
-              data-reveal="media"
-              className="family-portrait absolute inset-x-0 top-0 -z-10 h-[min(91vw,24.375rem)] md:h-full md:w-[48%]"
-            >
-              <img
-                src={family}
-                srcSet={`${familySmall} 720w, ${family} 1254w`}
-                sizes="(min-width: 768px) 48vw, 100vw"
-                width="1254"
-                height="1254"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover md:object-[55%_48%]"
-                alt="Взрослая дочь обнимает отца, оба смеются"
-              />
-            </div>
+            {showPeople && (
+              <div
+                data-reveal="media"
+                className="family-portrait absolute inset-x-0 top-0 -z-10 h-[min(91vw,24.375rem)] md:h-full md:w-[48%]"
+              >
+                <img
+                  {...peoplePhoto("family", 1254)}
+                  sizes="(min-width: 768px) 48vw, 100vw"
+                  width="1254"
+                  height="1254"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover md:object-[55%_48%]"
+                  alt="Взрослая дочь обнимает отца, оба смеются"
+                />
+              </div>
+            )}
           </div>
-          <div className="mt-9 divide-y divide-(--line) border-t border-(--line) pb-14 md:pb-0 lg:mt-16">
+          <div
+            className={`divide-y divide-(--line) border-t border-(--line) ${showPeople ? "mt-9 pb-14 md:pb-0 lg:mt-16" : ""}`}
+          >
             <article data-reveal="rise" className="pt-4 pb-8 lg:pt-5 lg:pb-10">
               <h3 className="subhead">Людям старшего возраста</h3>
               <p className="copy mt-2 lg:mt-4">
@@ -263,25 +280,41 @@ export function Moments({ forSelf }: StoryProps) {
           label="Сценарии общения"
           title={forSelf ? "С чего начать разговор" : "Три тёплых момента дня"}
           intro={
-            forSelf
-              ? "Выберите любую фразу или начните по-своему."
-              : "Вот как может начаться разговор."
+            forSelf ? "Выберите любую фразу или начните по-своему." : "Вот как может начаться разговор."
           }
         />
         <div className="triptych mt-7 gap-y-6 lg:mt-10">
-          {moments.map(({ label, title, text, image, small, alt }, i) => (
-            <article data-reveal="rise" key={label}>
-              <img
-                src={image}
-                srcSet={`${small} 720w, ${image} 1619w`}
-                sizes="(min-width: 768px) 29vw, 91vw"
-                width="1619"
-                height="971"
-                loading="lazy"
-                decoding="async"
-                alt={alt}
-                className="w-full object-cover mb-4.5 aspect-[342/204] rounded-2xl md:aspect-[380/230] md:rounded-[1.125rem]"
-              />
+          {moments.map(({ label, title, text, image, icon, alt }, i) => (
+            <article
+              data-reveal="rise"
+              key={label}
+              className={showPeople ? "" : "border-t border-white/30 pt-5 lg:pt-7"}
+            >
+              {showPeople ? (
+                <img
+                  {...peoplePhoto(image, 1619)}
+                  sizes="(min-width: 768px) 29vw, 91vw"
+                  width="1619"
+                  height="971"
+                  loading="lazy"
+                  decoding="async"
+                  alt={alt}
+                  className="w-full object-cover mb-4.5 aspect-[342/204] rounded-2xl md:aspect-[380/230] md:rounded-[1.125rem]"
+                />
+              ) : (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 40 40"
+                  className="mb-4 w-10 text-(--silver) lg:w-12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {icon}
+                </svg>
+              )}
               <p className="eyebrow text-white">
                 0{i + 1} &nbsp; / &nbsp; {label}
               </p>
